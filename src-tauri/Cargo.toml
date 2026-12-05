@@ -1,0 +1,61 @@
+[package]
+name = "dreamcatcher-app"
+version = "0.3.1"
+description = "DreamCatcher — local standard writing assistant"
+authors = ["DreamCatcher"]
+license-file = "../LICENSE"
+edition = "2021"
+
+[lib]
+name = "dreamcatcher_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+dreamcatcher-db = { path = "../crates/dreamcatcher-db" }
+ureq = { version = "2", default-features = false, features = ["tls"] }
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+hound = "3.5"
+parking_lot = "0.12"
+once_cell = "1"
+libloading = "0.8"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+hex = "0.4"
+libc = "0.2"
+tar = { version = "0.4", default-features = false }
+zstd = { version = "0.13", default-features = false }
+url = "2"
+keyring = { version = "3", features = ["sync-secret-service"] }
+aes-gcm = "0.10"
+pbkdf2 = "0.12"
+
+[features]
+default = ["macos-quit-hook"]
+# macOS: flush pending saves on Dock Quit / logout / shutdown via
+# `applicationShouldTerminate:` (src/exit_guard.rs). Build with
+# `--no-default-features` to drop it; ExitRequested + the crash journal
+# still cover quitting.
+macos-quit-hook = []
+
+[lints.rust]
+# `--cfg dc_check_macos` type-checks the macOS-only quit hook on Linux.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(dc_check_macos)'] }
+
+# Smaller release binary: one codegen unit, full LTO, debuginfo stripped.
+# opt-level stays 3. "s" measured slower to the first editor.
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = true

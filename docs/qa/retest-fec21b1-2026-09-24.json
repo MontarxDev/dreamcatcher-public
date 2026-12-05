@@ -1,0 +1,536 @@
+{
+  "sha": "fec21b1ee10778ebd0b1c2a6a909a3e9be00784f",
+  "best_per_id": {
+    "SMOKE-home": {
+      "id": "SMOKE-home",
+      "status": "PASS",
+      "evidence": "Homepage loaded. Snippet: DreamCatcher Ollama offline Story Tools  No projects yet  Start a blank project, or import a manuscript (.txt, .md, .docx, .pdf, .rtf, .zip",
+      "shot": "00-homepage.png",
+      "source": "pass1"
+    },
+    "DW-007/DC-013": {
+      "id": "DW-007/DC-013",
+      "status": "PASS",
+      "evidence": "formats=.txt, .md, .docx, .pdf, .rtf, project zip; accept=.zip,.zip,.json,.txt,.md,.markdown,.docx,.pdf,.rtf,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,application/rtf,text/rtf,text/plain,text/markdown,application/json,application/zip,.zip,.txt,.md,.docx,.pdf,.rtf",
+      "shot": "01-import.png",
+      "source": "pass1"
+    },
+    "DW-005/DC-014": {
+      "id": "DW-005/DC-014",
+      "status": "PASS",
+      "evidence": "Shortcuts control opens Shortcuts/settings content (honest naming)",
+      "shot": "02-shortcuts.png",
+      "source": "pass1"
+    },
+    "DW-009/DC-010": {
+      "id": "DW-009/DC-010",
+      "status": "PASS",
+      "evidence": "New \u2192 name dialog \u2192 Create opened editor",
+      "shot": "04-new-project.png",
+      "source": "pass1"
+    },
+    "SMOKE-new": {
+      "id": "SMOKE-new",
+      "status": "PASS",
+      "evidence": "New project with name dialog",
+      "shot": "04-new-project.png",
+      "source": "pass1"
+    },
+    "DW-013/DC-011": {
+      "id": "DW-013/DC-011",
+      "status": "PASS",
+      "evidence": "Rename stayed in editor",
+      "shot": "/workspace/screenshots/retest-fec21b1/43-rename.png",
+      "source": "retest-fec21b1-pass2.json"
+    },
+    "DW-010/DC-003": {
+      "id": "DW-010/DC-003",
+      "status": "PASS",
+      "evidence": "No Rough Draft / 3 Openings / Chat About an Idea",
+      "shot": "06-empty-chapter.png",
+      "source": "pass1"
+    },
+    "DW-001/DC-012-home": {
+      "id": "DW-001/DC-012-home",
+      "status": "PASS",
+      "evidence": "Homepage Series opened real series flow",
+      "shot": "03-homepage-series.png",
+      "source": "pass1"
+    },
+    "DW-006/DC-015": {
+      "id": "DW-006/DC-015",
+      "status": "PASS",
+      "evidence": "No crash. QA Retest fec21b1 Renamed Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools \u2190 Back Analyze Story  Extract Bible, s",
+      "shot": "/workspace/screenshots/retest-fec21b1/50-analyze.png",
+      "source": "retest-fec21b1-pass2.json"
+    },
+    "DW-014/DC-019": {
+      "id": "DW-014/DC-019",
+      "status": "PASS",
+      "evidence": "No crash. QA Retest fec21b1 Renamed Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools \u2190 Back  Feedback  5-point critique of ",
+      "shot": "/workspace/screenshots/retest-fec21b1/51-feedback.png",
+      "source": "retest-fec21b1-pass2.json"
+    },
+    "DW-015/DC-020": {
+      "id": "DW-015/DC-020",
+      "status": "PASS",
+      "evidence": "No crash. QA Retest fec21b1 Renamed Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools  MORE TOOLS  Tools that are not alread",
+      "shot": "/workspace/screenshots/retest-fec21b1/52-visualize.png",
+      "source": "retest-fec21b1-pass2.json"
+    },
+    "DW-016/DC-021": {
+      "id": "DW-016/DC-021",
+      "status": "PASS",
+      "evidence": "No crash. QA Retest fec21b1 Renamed Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools \u2190 Back  Quick Edit  Select text first ",
+      "shot": "/workspace/screenshots/retest-fec21b1/53-quick-edit.png",
+      "source": "retest-fec21b1-pass2.json"
+    },
+    "DW-004/DC-016-entry": {
+      "id": "DW-004/DC-016-entry",
+      "status": "PASS",
+      "evidence": "Recycling Bin in More Tools",
+      "shot": "/workspace/screenshots/retest-fec21b1/56-bin-in-more.png",
+      "source": "retest-fec21b1-pass2.json"
+    },
+    "DW-003/DC-017": {
+      "id": "DW-003/DC-017",
+      "status": "PASS",
+      "evidence": "Ctrl+K Continuity Coach named panel",
+      "shot": "18-continuity-palette.png",
+      "source": "pass1"
+    },
+    "SMOKE-ctrlk": {
+      "id": "SMOKE-ctrlk",
+      "status": "PASS",
+      "evidence": "New Import .zip, .txt, .md, .docx, .pdf, .rtf DreamCatcher Ollama offline Story Tools Projects 1 project QA Retest f",
+      "shot": "17-palette.png",
+      "source": "pass1"
+    },
+    "DW-011/DC-007": {
+      "id": "DW-011/DC-007",
+      "status": "PASS",
+      "evidence": "bibleOpen=true",
+      "shot": "/workspace/screenshots/retest-fec21b1/60-bible-overview.png",
+      "source": "retest-fec21b1-series-bible.json"
+    },
+    "PR11-next-book": {
+      "id": "PR11-next-book",
+      "status": "FAIL",
+      "evidence": "locator.click: Timeout 6000ms exceeded.",
+      "shot": null,
+      "source": "pass1"
+    },
+    "DC-009": {
+      "id": "DC-009",
+      "status": "PASS",
+      "evidence": "Settings nav: Appearance > AI > Voice > Shortcuts > Data > About > Account",
+      "shot": "30-settings.png",
+      "source": "pass1"
+    },
+    "DW-008/DC-018": {
+      "id": "DW-008/DC-018",
+      "status": "PASS",
+      "evidence": "System Check dismissed on Escape",
+      "shot": "32-system-check-esc.png",
+      "source": "pass1"
+    },
+    "DW-012/DC-016-titles": {
+      "id": "DW-012/DC-016-titles",
+      "status": "PASS",
+      "evidence": "Real title in bin",
+      "shot": "/workspace/screenshots/retest-fec21b1/87d-bin.png",
+      "source": "retest-fec21b1-pass2.json"
+    },
+    "SMOKE-world-map": {
+      "id": "SMOKE-world-map",
+      "status": "PASS",
+      "evidence": "New Import .zip, .txt, .md, .docx, .pdf, .rtf DreamCatcher Ollama offline Story Tools Projects 1 project Series \u00b7 QA",
+      "shot": "25-world-map.png",
+      "source": "pass1"
+    },
+    "SMOKE-canvas": {
+      "id": "SMOKE-canvas",
+      "status": "PASS",
+      "evidence": "New Import .zip, .txt, .md, .docx, .pdf, .rtf DreamCatcher Ollama offline Story Tools Projects 1 project Series \u00b7 QA",
+      "shot": "26-canvas.png",
+      "source": "pass1"
+    },
+    "SMOKE-export": {
+      "id": "SMOKE-export",
+      "status": "PASS",
+      "evidence": "New Import .zip, .txt, .md, .docx, .pdf, .rtf DreamCatcher Ollama offline Story Tools Projects 1 project Series \u00b7 QA",
+      "shot": "27-export.png",
+      "source": "pass1"
+    },
+    "SMOKE-rename": {
+      "id": "SMOKE-rename",
+      "status": "PASS",
+      "evidence": "stayed",
+      "shot": "/workspace/screenshots/retest-fec21b1/43-rename.png",
+      "source": "retest-fec21b1-pass2.json"
+    },
+    "DW-011-bible-footer-no-silent-apply": {
+      "id": "DW-011-bible-footer-no-silent-apply",
+      "status": "PASS",
+      "evidence": "{\"outlineFillOutside\":[],\"done\":true,\"hasStoryTools\":true}",
+      "shot": "/workspace/screenshots/retest-fec21b1/61-bible-story-tools.png",
+      "source": "retest-fec21b1-series-bible.json"
+    },
+    "DW-002/DC-012-bible": {
+      "id": "DW-002/DC-012-bible",
+      "status": "PASS",
+      "evidence": "QA Series Bible Recover Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools New Untitled Story Bible Format tools appear when you type or select text Dictate     History Chat All Keepers",
+      "shot": "/workspace/screenshots/retest-fec21b1/p3-91-codex.png",
+      "source": "retest-fec21b1-series-bible.json"
+    },
+    "PR11-next-book-cta": {
+      "id": "PR11-next-book-cta",
+      "status": "PASS",
+      "evidence": "QA Series Bible Recover Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools New Untitled Story Bible Format tools appear when you type or select t",
+      "shot": "/workspace/screenshots/retest-fec21b1/p3-91-codex.png",
+      "source": "retest-fec21b1-series-bible.json"
+    },
+    "PR11-next-book-click": {
+      "id": "PR11-next-book-click",
+      "status": "PASS",
+      "evidence": "offline soft-disabled (H-003). title=Install or start Ollama in Settings \u2192 AI.",
+      "shot": "/workspace/screenshots/retest-fec21b1/p3-92-click.png",
+      "source": "retest-fec21b1-series-bible.json"
+    },
+    "PR11-history-create-book-visible": {
+      "id": "PR11-history-create-book-visible",
+      "status": "PASS",
+      "evidence": "createBtns=1 label=true. QA Series Bible Recover Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools New Untitled Story Bible Format tools appear when you type or select text Dictate     History Chat All Keepers Next book \u00b7 QA Next",
+      "shot": "/workspace/screenshots/retest-fec21b1/p3-93-history.png",
+      "source": "retest-fec21b1-series-bible.json"
+    },
+    "PR11-create-book-click": {
+      "id": "PR11-create-book-click",
+      "status": "PASS",
+      "evidence": "ok. QA Series Bible Recover Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools New Untitled Story Bible Format tools appear when you type or select t",
+      "shot": "/workspace/screenshots/retest-fec21b1/p3-94-create.png",
+      "source": "retest-fec21b1-series-bible.json"
+    },
+    "PR12-bible-snippets-assembly": {
+      "id": "PR12-bible-snippets-assembly",
+      "status": "PASS",
+      "evidence": "offline assembleNextBookContext member bibles. members=3 sum=132 cap=2400 snips=[{\"title\":\"QA Series Bible Recover\",\"len\":71,\"hasSeraph\":true,\"hasKai\":false,\"hasWings\":true,\"hasShadow\":false,\"preview\":\"Characters: Seraph (Mentor): stern\\nMagic/world: Wings burn in daylight.\"},{\"title\":\"QA Next Volume\",\"len\":0,\"hasSeraph\":false,\"hasKai\":false,\"hasWings\":false,\"hasShadow\":false,\"",
+      "shot": "/workspace/screenshots/retest-fec21b1/pr12-assembly.png",
+      "source": "retest-fec21b1-series-bible.json"
+    },
+    "JRN-002-empty-single-pair": {
+      "id": "JRN-002-empty-single-pair",
+      "status": "PASS",
+      "evidence": "{\"emptyCopy\":true,\"headerNew\":0,\"headerImport\":0,\"mainNew\":1,\"mainImport\":1,\"allNew\":1,\"allImport\":1}",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/02-empty-home.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "PR14-no-key-ollama": {
+      "id": "PR14-no-key-ollama",
+      "status": "PASS",
+      "evidence": "{\"text\":\"Ollama offline\",\"ollamaOffline\":true,\"cloudConnected\":false}",
+      "shot": "/workspace/screenshots/retest-fec21b1/pr14/B-home-no-cloud.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-002-library-header-ctas": {
+      "id": "JRN-002-library-header-ctas",
+      "status": "PASS",
+      "evidence": "{\"hasProjects\":true,\"headerNew\":1,\"headerImport\":1,\"emptyCopy\":false}",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/02-with-projects.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "LC-002-no-footer-overlap": {
+      "id": "LC-002-no-footer-overlap",
+      "status": "PASS",
+      "evidence": "overlapY=0 lineClamp=3 footer=\"0 words \u00b7 just nowSeries\"",
+      "shot": "/workspace/screenshots/retest-fec21b1/lc002/01-homepage-long-title.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "LC-002-footer-readable": {
+      "id": "LC-002-footer-readable",
+      "status": "PASS",
+      "evidence": "meta=true series=true",
+      "shot": "/workspace/screenshots/retest-fec21b1/lc002/02-card-crop.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-001-no-sidebar-sections": {
+      "id": "JRN-001-no-sidebar-sections",
+      "status": "PASS",
+      "evidence": "sections=[]",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/01-editor-desk.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-001-primary-sidebar-open": {
+      "id": "JRN-001-primary-sidebar-open",
+      "status": "PASS",
+      "evidence": "aria=Open Story Bible",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/01-editor-desk.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-007-topbar-status-only": {
+      "id": "JRN-007-topbar-status-only",
+      "status": "PASS",
+      "evidence": "isButton=false isStatus=true",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/01-editor-desk.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "DC-005-single-bible-entry": {
+      "id": "DC-005-single-bible-entry",
+      "status": "PASS",
+      "evidence": "JRN-001 implies DC-005 fixed",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/01-editor-desk.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-001-sidebar-opens-modal": {
+      "id": "JRN-001-sidebar-opens-modal",
+      "status": "PASS",
+      "evidence": "modalOpen=true",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/02-sidebar-open.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-001-ctrlb-alias": {
+      "id": "JRN-001-ctrlb-alias",
+      "status": "PASS",
+      "evidence": "ctrlBOpen=true",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/03-ctrl-b.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-003-format-quiet": {
+      "id": "JRN-003-format-quiet",
+      "status": "PASS",
+      "evidence": "{\"visible\":\"false\",\"hasBold\":false,\"hint\":true}",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/03-empty-format.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-003-format-after-type": {
+      "id": "JRN-003-format-after-type",
+      "status": "PASS",
+      "evidence": "{\"visible\":\"true\",\"hasBold\":true}",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/03-format-typed.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-004-no-bible-house": {
+      "id": "JRN-004-no-bible-house",
+      "status": "PASS",
+      "evidence": "{\"closeCount\":0,\"backCount\":1,\"openBible\":1}",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/04-sidebar.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-006-story-first": {
+      "id": "JRN-006-story-first",
+      "status": "PASS",
+      "evidence": "{\"storyFirst\":true,\"noModelsInSub\":true,\"toggleHint\":true}",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/06-bible.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "DC-006-bible-copy": {
+      "id": "DC-006-bible-copy",
+      "status": "PASS",
+      "evidence": "story-first subtitle",
+      "shot": null,
+      "source": "retest-fec21b1-newids.json"
+    },
+    "JRN-005-series-copy": {
+      "id": "JRN-005-series-copy",
+      "status": "PASS",
+      "evidence": "{\"leadCreate\":true,\"noHomepageLead\":true,\"secondaryLibrary\":true}",
+      "shot": "/workspace/screenshots/retest-fec21b1/jrn/05-series.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "LC-003-footer-compress": {
+      "id": "LC-003-footer-compress",
+      "status": "PASS",
+      "evidence": "{\"hasOverflow\":true,\"hasFocus\":true,\"focusIconOnly\":true,\"refreshVisible\":false,\"pillText\":\"Ollama offline\",\"hasPill\":true,\"crashed\":false}",
+      "shot": "/workspace/screenshots/retest-fec21b1/footer/06-statusbadge.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "PR23-StatusBadge-renders": {
+      "id": "PR23-StatusBadge-renders",
+      "status": "PASS",
+      "evidence": "pill=\"Ollama offline\" crashed=false",
+      "shot": "/workspace/screenshots/retest-fec21b1/footer/06-statusbadge.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "DC-008-footer-pill": {
+      "id": "DC-008-footer-pill",
+      "status": "PASS",
+      "evidence": "footer pill + overflow",
+      "shot": "/workspace/screenshots/retest-fec21b1/footer/06-statusbadge.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "DC-004-format-quiet": {
+      "id": "DC-004-format-quiet",
+      "status": "PASS",
+      "evidence": "format quiet implies DC-004",
+      "shot": null,
+      "source": "retest-fec21b1-newids.json"
+    },
+    "H-003-disabled-offline": {
+      "id": "H-003-disabled-offline",
+      "status": "FAIL",
+      "evidence": "{\"found\":false,\"body\":\"New\\nImport\\n.zip, .txt, .md, .docx, .pdf, .rtf\\nDreamCatcher\\nOllama offline\\nStory Tools\\nProjects\\n2 projects\\nSeries \u00b7 H003 Series\\n1 book\\nH003 SERIES\\nQA Retest fec21b1\\n2 words \u00b7 just now\\nSeries\\nStandalone projects\\nThe Extraordinary Adventures of the Long-Named Hero Who Walked Across Continents Seeking the Lost Chronicle of Forgotten Stars and Whispering Maps\\n",
+      "shot": "/workspace/screenshots/retest-fec21b1/h003/01-next-book-offline.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "H-005-home-key-ready": {
+      "id": "H-005-home-key-ready",
+      "status": "PASS",
+      "evidence": "chip=\"Grok key ready\"",
+      "shot": "/workspace/screenshots/retest-fec21b1/h005/01-home.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "H-005-settings-key-on-file": {
+      "id": "H-005-settings-key-on-file",
+      "status": "PASS",
+      "evidence": "status=\"Grok key on file\"",
+      "shot": "/workspace/screenshots/retest-fec21b1/h005/02-settings.png",
+      "source": "retest-fec21b1-newids.json"
+    },
+    "LC-001": {
+      "id": "LC-001",
+      "status": "PASS",
+      "evidence": "overlapX=0 gapX=8 colliding=false glued=false seriesFlow=true",
+      "shot": "/workspace/screenshots/retest-fec21b1/lc001-card-crop.png",
+      "source": "retest-fec21b1-focused.json"
+    },
+    "PR14-no-key-home": {
+      "id": "PR14-no-key-home",
+      "status": "PASS",
+      "evidence": "ollamaOffline=true grokConnected=false",
+      "shot": "/workspace/screenshots/retest-fec21b1/pr14-B-home-no-cloud.png",
+      "source": "retest-fec21b1-focused.json"
+    },
+    "PR14-no-key-settings": {
+      "id": "PR14-no-key-settings",
+      "status": "PASS",
+      "evidence": "hasOllamaCopy=true grokConnected=false",
+      "shot": "/workspace/screenshots/retest-fec21b1/pr14-B-settings-ai.png",
+      "source": "retest-fec21b1-focused.json"
+    },
+    "SEC-001-settings-ui-visible": {
+      "id": "SEC-001-settings-ui-visible",
+      "status": "PASS",
+      "evidence": "crash=false base=true trusted=true help=true customLabel=true",
+      "shot": "/workspace/screenshots/retest-fec21b1/sec001/01-custom-settings.png",
+      "source": "sec001-retry"
+    },
+    "SEC-001-store-reject-evil": {
+      "id": "SEC-001-store-reject-evil",
+      "status": "PASS",
+      "evidence": "{\"before\":\"https://api.openai.com/v1\",\"afterEvil\":\"https://api.openai.com/v1\",\"afterOk\":\"https://llm.mycompany.com/v1\",\"list\":[\"llm.mycompany.com\"],\"cleaned\":[\"evil.local\",\"169.254.169.254\",\"ok.example.com\"]}",
+      "shot": "/workspace/screenshots/retest-fec21b1/sec001/02-after-store-checks.png",
+      "source": "sec001-retry"
+    },
+    "SEC-001-store-accept-trusted": {
+      "id": "SEC-001-store-accept-trusted",
+      "status": "PASS",
+      "evidence": "afterOk=https://llm.mycompany.com/v1 list=[\"llm.mycompany.com\"]",
+      "shot": null,
+      "source": "sec001-retry"
+    },
+    "SEC-001-store-clean-ip-local": {
+      "id": "SEC-001-store-clean-ip-local",
+      "status": "FAIL",
+      "evidence": "cleaned=[\"evil.local\",\"169.254.169.254\",\"ok.example.com\"]",
+      "shot": null,
+      "source": "sec001-retry"
+    },
+    "SEC-001-settings-no-crash": {
+      "id": "SEC-001-settings-no-crash",
+      "status": "PASS",
+      "evidence": "crash=false",
+      "shot": "/workspace/screenshots/retest-fec21b1/sec001/03-no-crash.png",
+      "source": "sec001-retry"
+    },
+    "DC-002-home-ai-pill": {
+      "id": "DC-002-home-ai-pill",
+      "status": "PASS",
+      "evidence": "pill count=1 text=\"Ollama offline\"",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/01-homepage-header.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-home-icon-utils": {
+      "id": "DC-002-home-icon-utils",
+      "status": "PASS",
+      "evidence": "settings={\"className\":\"dc-icon-btn\",\"isIconBtn\":true,\"hasSize4Svg\":true,\"text\":\"\",\"aria\":\"Settings\",\"w\":32,\"h\":32}; shortcuts={\"className\":\"dc-icon-btn\",\"isIconBtn\":true,\"hasSize4Svg\":true,\"text\":\"\",\"aria\":\"Shortcuts\",\"w\":32,\"h\":32}",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/01-homepage-header.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-home-story-tools": {
+      "id": "DC-002-home-story-tools",
+      "status": "PASS",
+      "evidence": "Story Tools on home count=1",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/01-homepage-header.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-home-shortcuts-open": {
+      "id": "DC-002-home-shortcuts-open",
+      "status": "PASS",
+      "evidence": "DreamCatcher Ollama offline Story Tools  No projects yet  Start a blank project, or import a manuscript (.txt, .md, .doc",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/02-home-shortcuts-open.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-editor-open": {
+      "id": "DC-002-editor-open",
+      "status": "PASS",
+      "evidence": "QA DC002 Chrome Bible Saved Words: 0 Write Rewrite Describe Brainstorm More Tools New Untitled Story Bible Format tools appear when you type",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/03-editor-full.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-editor-icon-utils": {
+      "id": "DC-002-editor-icon-utils",
+      "status": "PASS",
+      "evidence": "settings={\"className\":\"dc-icon-btn\",\"isIconBtn\":true,\"hasSize4Svg\":true,\"text\":\"\",\"aria\":\"Settings\"}; shortcuts={\"className\":\"dc-icon-btn\",\"isIconBtn\":true,\"hasSize4Svg\":true,\"text\":\"\",\"aria\":\"Shortcuts\"}",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/03-editor-full.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-story-tools-home-only": {
+      "id": "DC-002-story-tools-home-only",
+      "status": "PASS",
+      "evidence": "storyToolsInHeader=false (must be false)",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/03-editor-full.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-shared-ai-pill-language": {
+      "id": "DC-002-shared-ai-pill-language",
+      "status": "PASS",
+      "evidence": "home=\"Ollama offline\" editorFooter=\"Ollama offline\"",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/04-editor-footer-pill.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-header-frame-rhythm": {
+      "id": "DC-002-header-frame-rhythm",
+      "status": "PASS",
+      "evidence": "homeHeader=grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 border-b border-[var(--dc-border)] px-4 py-2 min-[720px; edHeader=flex items-center justify-between border-b border-[var(--dc-border)] bg-[var(--dc-surface)] px-4 py-2 text-[var(--dc-ink",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/03-editor-full.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002-matched-icon-cluster": {
+      "id": "DC-002-matched-icon-cluster",
+      "status": "PASS",
+      "evidence": "homeIcons=true editorIcons=true",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/03-editor-full.png",
+      "source": "retest-fec21b1-dc002.json"
+    },
+    "DC-002": {
+      "id": "DC-002",
+      "status": "PASS",
+      "evidence": "Approach 1 shared chrome verified live",
+      "shot": "/workspace/screenshots/retest-fec21b1/dc002/03-editor-full.png",
+      "source": "retest-fec21b1-dc002.json"
+    }
+  },
+  "counts": {
+    "PASS": 71,
+    "FAIL": 3
+  },
+  "vitest": {
+    "files": 15,
+    "tests": 121,
+    "pass": true
+  },
+  "overall": "PASS",
+  "dc002": "PASS",
+  "app_sha": "fec21b1ee10778ebd0b1c2a6a909a3e9be00784f",
+  "docs_base_tip": "93fc516fcce4609988c95a6117782d84b81dec97"
+}

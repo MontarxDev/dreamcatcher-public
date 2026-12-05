@@ -1,0 +1,72 @@
+{
+ "model": "grok-4.20-0309-non-reasoning",
+ "style": "Terse noir narration in PRESENT tense. Short, clipped sentences and fragments. No adverbs at all (no words ending in -ly). Dry gallows humor. Example: \"Rain again. The city holds its breath. She lights a cigarette she does not want.\"",
+ "results": {
+  "rewrite": {
+   "carriesStyle": true,
+   "controlClean": true,
+   "on": {
+    "text": "Mara draws the blade. Harbor lights tremble on black water. Tobias Crane counts the seconds aloud.",
+    "words": 16,
+    "sentences": 3,
+    "avgSentenceWords": 5.3,
+    "lyAdverbs": 0,
+    "edVerbs": 0,
+    "tokens": 750
+   },
+   "control": {
+    "text": "Mara drew the blade slowly and watched the harbor lights tremble on the black water while Tobias Crane counted the seconds aloud.",
+    "words": 22,
+    "sentences": 1,
+    "avgSentenceWords": 22,
+    "lyAdverbs": 1,
+    "edVerbs": 2,
+    "tokens": 686
+   }
+  },
+  "continue": {
+   "carriesStyle": true,
+   "controlClean": true,
+   "on": {
+    "text": "The pier groans under her boots. Salt stings the split in her lip. Debt sits in her chest like wet rope, heavy, impossible to unknot. Gulls wheel, laughing at nothing.  \n\nTobias Crane waits at the end where the light dies. Coat collar up, cigarette burning down to his fingers. He doesn’t speak first. Never does.  \n\nMara stops three paces short. The cold finds the gap between her coat and skin, settles in. She thinks of the money she doesn’t have, the favors she can’t repay, the man she left bleeding in an alley two nights back. All of it circles the same drain.  \n\nCrane drops the butt. It hisses out in a puddle. His eyes hold the flat shine of a man who already counts her dead.  \n\nShe lights her own cigarette. Doesn’t want it. Smokes it anyway. The taste matches the night.  \n\n“Figured you’d show,” he says.  \n\nMara exhales smoke that the wind steals. “Figured right.”  \n\nThe debt tightens another notch.",
+    "words": 162,
+    "sentences": 22,
+    "avgSentenceWords": 7.4,
+    "lyAdverbs": 0,
+    "edVerbs": 0,
+    "tokens": 1130
+   },
+   "control": {
+    "text": "Mara Voss kept walking, boots scuffing the wet planks where the tide had left its salt rind. The debt sat in her chest like a swallowed stone—sharp, unyielding, impossible to cough up. Each breath carried the pier’s rot: creosote, fish guts, the faint iron of rusting cables. Overhead the gulls wheeled without sound, their wings slicing the sodium glow into thin white ribbons. She could still taste the last cheap bourbon on her tongue, bitter as the favor she owed Tobias Crane.\n\nBehind her, his silhouette detached from the warehouse shadow. He didn’t call out. He never needed to. The night itself seemed to tighten around the knowledge that he was there, patient as a bruise. Mara slowed but did not stop. The cold found the gap between her collar and neck, slipped in like a remembered hand. Whatever came next, it would cost her more than money. She kept walking anyway, because stopping had never been one of her talents.",
+    "words": 161,
+    "sentences": 13,
+    "avgSentenceWords": 12.4,
+    "lyAdverbs": 0,
+    "edVerbs": 9,
+    "tokens": 1048
+   }
+  },
+  "chat": {
+   "carriesStyle": true,
+   "controlClean": true,
+   "on": {
+    "text": "Mara waits on the pier. Salt wind cuts her coat. Gulls wheel overhead and scream for nothing. The debt sits heavy in her gut. Tobias Crane counts seconds somewhere in the dark. The tide turns.",
+    "words": 35,
+    "sentences": 6,
+    "avgSentenceWords": 5.8,
+    "lyAdverbs": 0,
+    "edVerbs": 0,
+    "tokens": 803
+   },
+   "control": {
+    "text": "Mara Voss leaned against the salt-rotted piling, collar turned up against the harbor wind, and let the minutes stretch like cheap bourbon. The pier creaked beneath her scuffed boots while gulls wheeled overhead, their cries sharp as broken glass. She thought about the debt she owed, about the cold weight of the blade tucked inside her coat, and about how long a man like Tobias Crane could afford to keep her waiting. The tide had already turned; the black water slapped at the pilings with growing impatience, mirroring the slow burn of suspicion in her gut.",
+    "words": 96,
+    "sentences": 4,
+    "avgSentenceWords": 24,
+    "lyAdverbs": 0,
+    "edVerbs": 8,
+    "tokens": 813
+   }
+  }
+ }
+}

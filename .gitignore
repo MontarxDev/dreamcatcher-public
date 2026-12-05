@@ -1,0 +1,53 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Packaged binaries (local test copies)
+AppImage/
+*.AppImage
+*.deb
+
+# Tauri / Rust
+src-tauri/target
+target
+
+# Brainstorm companion / local agent state
+.superpowers
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+Thumbs.db
+
+# Secrets / local keys (never commit)
+Test API Key
+**/secrets.json
+.env
+.env.*
+!.env.example
+
+# Git worktrees (local agent isolation)
+.worktrees/
+
+# Grok local agent/workflow state
+.grok/
+.smoke/

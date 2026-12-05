@@ -1,0 +1,12 @@
+import fs from 'fs';
+import { launch, setup, sleep } from './ctxmenu/common.mjs';
+const BASE = process.env.DC_BASE; const NAME = process.env.DESIGN_SHOT || 'x';
+const OUT = '/workspace/DreamCatcher-QA/design-shots';
+const { browser, page, errors } = await launch({ width: 1280, height: 800 });
+await setup(page, BASE);
+await page.evaluate(async () => { const DC = window.__DC__; DC.useSettingsStore.getState().completeTutorial(); DC.useShellStore.getState().setTutorialOpen(false); DC.useSettingsStore.getState().setThemeId('blossom');
+  const P = () => DC.useProjectStore.getState(); const pr = await P().createProject('Fresh Start'); await P().openProject(pr.id); DC.useShellStore.getState().openEditor(); });
+await sleep(1200);
+await page.screenshot({ path: `${OUT}/${NAME}-empty-1280x800.png` });
+console.log(await page.evaluate(() => document.querySelector('.tiptap p.is-editor-empty')?.getAttribute('data-placeholder')), 'pageErrors', errors.length);
+await browser.close();

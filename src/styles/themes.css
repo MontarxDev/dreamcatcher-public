@@ -1,0 +1,498 @@
+:root,
+[data-theme="blossom"] {
+  --dc-gradient: linear-gradient(135deg, #f9c5e4 0%, #f6cdf0 45%, #fff0fb 100%);
+  --dc-ink: #4a2340;
+  --dc-ink-muted: rgba(74, 35, 64, 0.9);
+  --dc-panel: rgba(255, 255, 255, 0.92);
+  --dc-panel-solid: #ffffff;
+  --dc-border: rgba(74, 35, 64, 0.24);
+  --dc-accent: #cc5cc4;
+  --dc-accent-text: #9b1a79;
+  --dc-on-accent: #35051f;
+  --dc-tool-bar: #fde4f5;
+  --dc-surface: #ffffff;
+  --dc-chat-user: #fbe0f2;
+  --dc-chat-assistant: #fff5fb;
+  --background: #fff6fc;
+  --foreground: #4a2340;
+  /* Bundled faces first (src/assets/fonts) so every OS renders the same; the DESIGN.md
+     system stacks stay as the fallback while a face loads or a glyph is missing. */
+  --dc-serif: "Literata Variable", "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, serif;
+  --dc-sans: "Source Sans 3 Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Status chrome (toasts, offline banners, rewrite preview) — light defaults */
+  --dc-danger-bg: #fef2f2;
+  --dc-danger-fg: #7f1d1d;
+  --dc-danger-border: #fecaca;
+  --dc-success-bg: #ecfdf5;
+  --dc-success-fg: #064e3b;
+  --dc-success-border: #a7f3d0;
+  --dc-warn-bg: #fffbeb;
+  --dc-warn-fg: #78350f;
+  --dc-warn-border: #fde68a;
+  --dc-warn-dot: #f59e0b;
+  --dc-success-dot: #10b981;
+  /* Inline rewrite Preview: solid (readable on any page), + 3:1 underline. */
+  --dc-rewrite-fg: #9b1a79;
+  --dc-rewrite-bg: #fbe0f2;
+  --dc-rewrite-edge: #9b1a79;
+  /* Placeholder: 75% ink keeps >= 4.8:1 on white and pastel tool-bar fills in
+     every light theme (45% was 2.4-2.5:1). */
+  --dc-placeholder: color-mix(in oklab, var(--dc-ink) 75%, transparent);
+
+  /*
+   * Small semantic chrome tokens. Light values are exactly the Tailwind
+   * palette colours the components shipped with, so pastel themes render
+   * unchanged; the dark block below swaps in readable dark-panel values.
+   */
+  --dc-caution-text: oklch(55.5% 0.163 48.998); /* amber-700 */
+  --dc-info-text: oklch(29.3% 0.066 243.157); /* sky-950 */
+  --dc-chip-bg: oklch(96.8% 0.007 247.896); /* slate-100 */
+  --dc-chip-fg: oklch(37.2% 0.044 257.287); /* slate-700 */
+  --dc-chip-ring: oklch(92.9% 0.013 255.508); /* slate-200 */
+  --dc-edit-chip-bg: oklch(94.3% 0.029 294.588); /* violet-100 */
+  --dc-edit-chip-hover: oklch(89.4% 0.057 293.283); /* violet-200 */
+  --dc-edit-chip-fg: oklch(38% 0.189 293.745); /* violet-900 */
+  --dc-rec-bg: oklch(96.9% 0.015 12.422); /* rose-50 */
+  --dc-rec-fg: oklch(51.4% 0.222 16.935); /* rose-700 */
+  --dc-rec-ring: oklch(81% 0.117 11.638); /* rose-300 */
+  --dc-rec-soft-fg: oklch(58.6% 0.253 17.585); /* rose-600 */
+  --dc-rec-soft-ring: oklch(89.2% 0.058 10.001); /* rose-200 */
+  --dc-well: rgb(0 0 0 / 0.05); /* code wells, progress tracks */
+  --dc-track: oklch(92% 0.004 286.32); /* zinc-200 meter track */
+  --dc-provisional: rgba(100, 100, 110, 0.72); /* dictation interim text */
+}
+
+[data-theme="mint-breeze"] {
+  --dc-gradient: linear-gradient(135deg, #bfe8c4 0%, #d9f3d0 45%, #f1f8c9 100%);
+  --dc-ink: #1c3a26;
+  --dc-ink-muted: rgba(28, 58, 38, 0.9);
+  --dc-border: rgba(28, 58, 38, 0.24);
+  --dc-accent: #34c26b;
+  --dc-accent-text: #11663a;
+  --dc-on-accent: #08331b;
+  --dc-tool-bar: #e0f4e3;
+  --dc-chat-user: #d3f1da;
+  --dc-chat-assistant: #f2fbf4;
+  --dc-rewrite-fg: #11663a;
+  --dc-rewrite-bg: #d3f1da;
+  --dc-rewrite-edge: #11663a;
+  --background: #f3fbf4;
+  --foreground: #1c3a26;
+}
+
+[data-theme="peach-cream"] {
+  --dc-gradient: linear-gradient(135deg, #ffc9b8 0%, #ffdacb 45%, #ffeee6 100%);
+  --dc-ink: #4a2a24;
+  --dc-ink-muted: rgba(74, 42, 36, 0.9);
+  --dc-border: rgba(74, 42, 36, 0.24);
+  --dc-accent: #f4796b;
+  --dc-accent-text: #b3281c;
+  --dc-on-accent: #4a0f08;
+  --dc-tool-bar: #ffe3da;
+  --dc-chat-user: #ffdfd5;
+  --dc-chat-assistant: #fff4f0;
+  --dc-rewrite-fg: #b3281c;
+  --dc-rewrite-bg: #ffdfd5;
+  --dc-rewrite-edge: #b3281c;
+  --background: #fff7f4;
+  --foreground: #4a2a24;
+}
+
+[data-theme="sky-lilac"] {
+  --dc-gradient: linear-gradient(135deg, #b7d8fb 0%, #cfe6fd 45%, #e6f1fe 100%);
+  --dc-ink: #1b3250;
+  --dc-ink-muted: rgba(27, 50, 80, 0.9);
+  --dc-border: rgba(27, 50, 80, 0.24);
+  --dc-accent: #3b8ef0;
+  --dc-accent-text: #1d4fa8;
+  --dc-on-accent: #04203f;
+  --dc-tool-bar: #dcebfd;
+  --dc-chat-user: #d2e6fc;
+  --dc-chat-assistant: #f2f8ff;
+  --dc-rewrite-fg: #1d4fa8;
+  --dc-rewrite-bg: #d2e6fc;
+  --dc-rewrite-edge: #1d4fa8;
+  --background: #f4f9ff;
+  --foreground: #1b3250;
+}
+
+[data-theme="butter-rose"] {
+  --dc-gradient: linear-gradient(135deg, #f5e6a8 0%, #f9d5c8 50%, #fce7f3 100%);
+  --dc-ink: #4a3a2a;
+  --dc-ink-muted: rgba(74, 58, 42, 0.9); /* 0.72 measured 4.46:1 on --dc-tool-bar (#fef3c7) */
+  --dc-border: rgba(74, 58, 42, 0.24);
+  --dc-accent: #e879a9;
+  --dc-accent-text: #9d174d;
+  --dc-on-accent: #4c0519;
+  --dc-tool-bar: #fef3c7;
+  --dc-chat-user: #fce7f3;
+  --dc-chat-assistant: #fffbeb;
+  /* Slightly deeper than the chat bubble so the preview fill clears 1.2:1 on white. */
+  --dc-rewrite-fg: #9d174d;
+  --dc-rewrite-bg: #fad4e6;
+  --dc-rewrite-edge: #9d174d;
+  --background: #fffef8;
+  --foreground: #4a3a2a;
+}
+
+[data-theme="seafoam"] {
+  --dc-gradient: linear-gradient(135deg, #9fdde8 0%, #bfeaf0 45%, #d6f1f5 100%);
+  --dc-ink: #123a42;
+  --dc-ink-muted: rgba(18, 58, 66, 0.9);
+  --dc-border: rgba(18, 58, 66, 0.24);
+  --dc-accent: #14b8d4;
+  --dc-accent-text: #0b6577;
+  --dc-on-accent: #05303a;
+  --dc-tool-bar: #d2f1f6;
+  --dc-chat-user: #c4ecf4;
+  --dc-chat-assistant: #eefafc;
+  --dc-rewrite-fg: #0b6577;
+  --dc-rewrite-bg: #c4ecf4;
+  --dc-rewrite-edge: #0b6577;
+  --background: #eefafc;
+  --foreground: #123a42;
+}
+
+[data-theme="lavender-fog"] {
+  --dc-gradient: linear-gradient(135deg, #cfc5e6 0%, #ddd6ee 45%, #e9e5f2 100%);
+  --dc-ink: #2f2848;
+  --dc-ink-muted: rgba(47, 40, 72, 0.9);
+  --dc-border: rgba(47, 40, 72, 0.24);
+  --dc-accent: #9d7cf2;
+  --dc-accent-text: #5b2fc4;
+  --dc-on-accent: #1b0f45;
+  --dc-tool-bar: #e4def2;
+  --dc-chat-user: #ddd5f0;
+  --dc-chat-assistant: #f6f3fa;
+  --dc-rewrite-fg: #5b2fc4;
+  --dc-rewrite-bg: #ddd5f0;
+  --dc-rewrite-edge: #5b2fc4;
+  --background: #f1eef7;
+  --foreground: #2f2848;
+}
+
+[data-theme="apricot-dawn"] {
+  --dc-gradient: linear-gradient(135deg, #f3b86b 0%, #f8d39a 45%, #fbe8c4 100%);
+  --dc-ink: #4a3010;
+  --dc-ink-muted: rgba(74, 48, 16, 0.9);
+  --dc-border: rgba(74, 48, 16, 0.24);
+  --dc-accent: #e59a1a;
+  --dc-accent-text: #8a4b00;
+  --dc-on-accent: #3d2200;
+  --dc-tool-bar: #fbe6bf;
+  --dc-chat-user: #fadfae;
+  --dc-chat-assistant: #fff6e6;
+  --dc-rewrite-fg: #8a4b00;
+  --dc-rewrite-bg: #fadfae;
+  --dc-rewrite-edge: #8a4b00;
+  --background: #fdf3df;
+  --foreground: #4a3010;
+}
+
+[data-theme="midnight-ink"] {
+  --dc-gradient: linear-gradient(135deg, #1a1b2e 0%, #252640 50%, #1e2035 100%);
+  --dc-ink: #e8e6f0;
+  --dc-ink-muted: rgba(232, 230, 240, 0.9);
+  --dc-panel: rgba(30, 32, 48, 0.95);
+  --dc-panel-solid: #1e2030;
+  --dc-border: rgba(232, 230, 240, 0.24);
+  --dc-accent: #a78bfa;
+  --dc-accent-text: #c4b5fd;
+  --dc-on-accent: #1e1b4b;
+  --dc-tool-bar: #252640;
+  --dc-surface: #1e2030;
+  --dc-chat-user: #2d2f48;
+  --dc-chat-assistant: #232538;
+  --background: #12131c;
+  --foreground: #e8e6f0;
+}
+
+[data-theme="charcoal-plum"] {
+  --dc-gradient: linear-gradient(135deg, #2a2438 0%, #352c45 50%, #2a2438 100%);
+  --dc-ink: #f0e8f5;
+  --dc-ink-muted: rgba(240, 232, 245, 0.9);
+  --dc-panel: rgba(40, 34, 52, 0.95);
+  --dc-panel-solid: #282234;
+  --dc-border: rgba(240, 232, 245, 0.24);
+  --dc-accent: #d8b4fe;
+  --dc-accent-text: #e9d5ff;
+  --dc-on-accent: #3b0764;
+  --dc-tool-bar: #352c45;
+  --dc-surface: #282234;
+  --dc-chat-user: #3d3450;
+  --dc-chat-assistant: #2f283c;
+  --background: #1a1624;
+  --foreground: #f0e8f5;
+}
+
+[data-theme="forest-night"] {
+  --dc-gradient: linear-gradient(135deg, #1c2a22 0%, #243530 50%, #1c2a22 100%);
+  --dc-ink: #e0f0e8;
+  --dc-ink-muted: rgba(224, 240, 232, 0.9);
+  --dc-panel: rgba(28, 42, 34, 0.95);
+  --dc-panel-solid: #1c2a22;
+  --dc-border: rgba(224, 240, 232, 0.24);
+  --dc-accent: #34d399;
+  --dc-accent-text: #6ee7b7;
+  --dc-on-accent: #064e3b;
+  --dc-tool-bar: #243530;
+  --dc-surface: #1c2a22;
+  --dc-chat-user: #2a4035;
+  --dc-chat-assistant: #22332a;
+  --background: #121c17;
+  --foreground: #e0f0e8;
+}
+
+[data-theme="ocean-deep"] {
+  --dc-gradient: linear-gradient(135deg, #15202b 0%, #1c2d3d 50%, #15202b 100%);
+  --dc-ink: #e0eef8;
+  --dc-ink-muted: rgba(224, 238, 248, 0.9);
+  --dc-panel: rgba(22, 34, 46, 0.95);
+  --dc-panel-solid: #16222e;
+  --dc-border: rgba(224, 238, 248, 0.24);
+  --dc-accent: #38bdf8;
+  --dc-accent-text: #7dd3fc;
+  --dc-on-accent: #0a3d5c;
+  --dc-tool-bar: #1c2d3d;
+  --dc-surface: #16222e;
+  --dc-chat-user: #243848;
+  --dc-chat-assistant: #1a2c3a;
+  --background: #0d141c;
+  --foreground: #e0eef8;
+}
+
+[data-theme="espresso"] {
+  --dc-gradient: linear-gradient(135deg, #2c2118 0%, #3a2c20 50%, #2c2118 100%);
+  --dc-ink: #f5ebe0;
+  --dc-ink-muted: rgba(245, 235, 224, 0.9);
+  --dc-panel: rgba(44, 33, 24, 0.95);
+  --dc-panel-solid: #2c2118;
+  --dc-border: rgba(245, 235, 224, 0.24);
+  --dc-accent: #d6a56a;
+  --dc-accent-text: #e8c48a;
+  --dc-on-accent: #3d2914;
+  --dc-tool-bar: #3a2c20;
+  --dc-surface: #2c2118;
+  --dc-chat-user: #4a3828;
+  --dc-chat-assistant: #35281c;
+  --background: #1a140f;
+  --foreground: #f5ebe0;
+}
+
+/* Dark themes: status chrome that stays readable on dark panels */
+[data-theme="midnight-ink"],
+[data-theme="charcoal-plum"],
+[data-theme="forest-night"],
+[data-theme="ocean-deep"],
+[data-theme="espresso"] {
+  --dc-danger-bg: color-mix(in oklab, #f87171 18%, var(--dc-panel-solid));
+  --dc-danger-fg: #fecaca;
+  --dc-danger-border: color-mix(in oklab, #f87171 38%, transparent);
+  --dc-success-bg: color-mix(in oklab, #34d399 16%, var(--dc-panel-solid));
+  --dc-success-fg: #a7f3d0;
+  --dc-success-border: color-mix(in oklab, #34d399 32%, transparent);
+  --dc-warn-bg: color-mix(in oklab, #fbbf24 16%, var(--dc-panel-solid));
+  --dc-warn-fg: #fde68a;
+  --dc-warn-border: color-mix(in oklab, #fbbf24 32%, transparent);
+  --dc-warn-dot: #fbbf24;
+  --dc-success-dot: #34d399;
+  --dc-rewrite-fg: #f3e8ff;
+  --dc-rewrite-bg: #4c1d95;
+  --dc-rewrite-edge: #a78bfa;
+  --dc-placeholder: color-mix(in oklab, var(--dc-ink) 58%, transparent);
+  --dc-caution-text: #fcd34d;
+  --dc-info-text: #bae6fd;
+  --dc-chip-bg: color-mix(in oklab, var(--dc-ink) 10%, var(--dc-panel-solid));
+  --dc-chip-fg: var(--dc-ink);
+  --dc-chip-ring: var(--dc-border);
+  --dc-edit-chip-bg: color-mix(in oklab, #8b5cf6 30%, var(--dc-panel-solid));
+  --dc-edit-chip-hover: color-mix(in oklab, #8b5cf6 42%, var(--dc-panel-solid));
+  --dc-edit-chip-fg: #ede9fe;
+  --dc-rec-bg: color-mix(in oklab, #f43f5e 20%, var(--dc-panel-solid));
+  --dc-rec-fg: #fecdd3;
+  --dc-rec-ring: color-mix(in oklab, #fb7185 60%, transparent);
+  --dc-rec-soft-fg: #fda4af;
+  --dc-rec-soft-ring: color-mix(in oklab, #fb7185 35%, transparent);
+  --dc-well: rgb(255 255 255 / 0.08);
+  --dc-track: rgb(255 255 255 / 0.18);
+  --dc-provisional: color-mix(in oklab, var(--dc-ink) 66%, transparent);
+}
+
+
+/* Shared semantic aliases (follow the active data-theme) */
+[data-theme] {
+  --dc-muted: var(--dc-ink-muted);
+  --dc-ring: var(--dc-accent);
+  --dc-hover-fill: color-mix(in oklab, var(--dc-ink) 8%, transparent);
+  /* Manuscript links: the readable accent text (>= 4.5:1 on panels, all themes). */
+  --dc-link: var(--dc-accent-text);
+  --dc-z-chrome: 20;
+  --dc-z-dropdown: 60;
+  --dc-z-overlay: 80;
+  --dc-z-toast: 100;
+  --dc-z-modal: 120;
+  --dc-z-confirm: 200;
+  --dc-scrim: rgb(0 0 0 / 0.68);
+  --dc-shadow-sm: 0 1px 2px color-mix(in oklab, var(--dc-ink) 12%, transparent);
+  --dc-shadow-md: 0 12px 32px color-mix(in oklab, var(--dc-ink) 14%, transparent);
+  --dc-motion-fast: 150ms;
+  --dc-motion-base: 240ms;
+  --dc-motion-slow: 420ms;
+  --dc-motion-swap: 160ms;
+  /* Exit is about 70% of --dc-motion-base. */
+  --dc-motion-exit: 168ms;
+  --dc-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dc-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --dc-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  /* Design tokens (design #3): one set of compact-control sizes, one type
+     scale, one icon stroke. Keep --dc-control-min at or above 24px (WCAG 2.5.8). */
+  --dc-control-min: 1.5rem; /* hard floor for any interactive target */
+  --dc-control-sm: 1.75rem; /* compact icon buttons / chips (28px) */
+  --dc-control-md: 2rem; /* default icon buttons (32px) */
+  --dc-radius-sm: 0.5rem; /* buttons, small tiles (8px) */
+  --dc-radius-md: 0.75rem; /* menus, fields, cards (12px) */
+  --dc-radius-lg: 1rem; /* dialogs, library cards (16px) */
+  --dc-text-xs: 0.75rem; /* 12px: smallest text we ship */
+  --dc-text-sm: 0.875rem; /* 14px */
+  --dc-text-base: 1rem; /* 16px */
+  --dc-icon-stroke: 1.75;
+  --dc-switch-w: 2.75rem;
+  --dc-switch-h: 1.5rem;
+  --dc-motion-enter: 180ms;
+  /* Older-eyes pass: attention flash for toasts/notices, info toast fill, progress bars. */
+  --dc-motion-attention: 900ms;
+  --dc-toast-info-bg: color-mix(in oklab, var(--dc-accent) 22%, var(--dc-panel-solid, #fff));
+  --dc-progress-track: color-mix(in oklab, var(--dc-ink) 14%, transparent);
+  --dc-progress-fill: var(--dc-accent-text);
+  /* AI change highlights (cleanup review, previews): removed vs added. */
+  --dc-change-del-bg: color-mix(in oklab, var(--dc-danger-fg) 16%, var(--dc-panel-solid, #fff));
+  --dc-change-del-fg: var(--dc-danger-fg);
+  --dc-change-ins-bg: color-mix(in oklab, var(--dc-success-fg) 18%, var(--dc-panel-solid, #fff));
+  --dc-change-ins-fg: var(--dc-success-fg);
+}
+
+/*
+ * shadcn mapping for the dark themes. Pastel themes keep the shipped light
+ * shadcn palette from index.css (`:where(:root)` defaults) plus their own
+ * --background/--foreground; dark themes remap every surface token to their
+ * dc tokens so outline/secondary/ghost buttons, cards and inherited text follow
+ * the theme everywhere (not just inside one scoped dialog).
+ */
+[data-theme="midnight-ink"],
+[data-theme="charcoal-plum"],
+[data-theme="forest-night"],
+[data-theme="ocean-deep"],
+[data-theme="espresso"] {
+  --primary: var(--dc-accent);
+  --primary-foreground: var(--dc-on-accent);
+  --ring: var(--dc-accent);
+  --accent: var(--dc-tool-bar);
+  --accent-foreground: var(--dc-ink);
+  --card: var(--dc-panel-solid);
+  --card-foreground: var(--dc-ink);
+  --popover: var(--dc-panel-solid);
+  --popover-foreground: var(--dc-ink);
+  --secondary: var(--dc-tool-bar);
+  --secondary-foreground: var(--dc-ink);
+  --muted: var(--dc-surface);
+  --muted-foreground: var(--dc-ink-muted);
+  --border: var(--dc-border);
+  --input: var(--dc-border);
+  color-scheme: dark;
+}
+
+/* World Map (React Flow): its stock controls/minimap/nodes are light-only
+   (#fefefe buttons under inherited light ink = invisible icons). */
+[data-theme="midnight-ink"] .react-flow,
+[data-theme="charcoal-plum"] .react-flow,
+[data-theme="forest-night"] .react-flow,
+[data-theme="ocean-deep"] .react-flow,
+[data-theme="espresso"] .react-flow {
+  --xy-controls-button-background-color-default: var(--dc-panel-solid);
+  --xy-controls-button-background-color-hover-default: color-mix(in oklab, var(--dc-ink) 10%, var(--dc-panel-solid));
+  --xy-controls-button-color-default: var(--dc-ink);
+  --xy-controls-button-color-hover-default: var(--dc-ink);
+  --xy-controls-button-border-color-default: var(--dc-border);
+  --xy-controls-box-shadow-default: 0 0 2px 1px rgb(0 0 0 / 0.3);
+  --xy-minimap-background-color-default: var(--dc-panel-solid);
+  --xy-node-background-color-default: var(--dc-panel-solid);
+  --xy-node-color-default: var(--dc-ink);
+  --xy-node-border-default: 1px solid var(--dc-border);
+  --xy-edge-label-background-color-default: var(--dc-panel-solid);
+  --xy-edge-label-color-default: var(--dc-ink);
+  --xy-attribution-background-color-default: color-mix(in oklab, var(--dc-panel-solid) 70%, transparent);
+  --xy-handle-border-color-default: var(--dc-panel-solid);
+}
+
+/* Every theme: every placeholder (not just .dc-field) uses the readable
+   --dc-placeholder mix instead of Tailwind preflight's 50% currentColor
+   (~2.7-3.4:1 on light panels, ~4.3:1 on dark panels). */
+[data-theme] ::placeholder {
+  color: var(--dc-placeholder);
+}
+
+.dc-gradient-bg {
+  background: var(--dc-gradient);
+  color: var(--dc-ink);
+}
+
+.dc-serif {
+  font-family: var(--dc-serif);
+}
+
+.dc-sans {
+  font-family: var(--dc-sans);
+}
+
+/* Editor typography from settings. Sans is the default; Serif is the bundled Literata. */
+.dc-prose {
+  font-family: var(--dc-sans, "Source Sans 3 Variable", "Segoe UI", sans-serif);
+  font-size: var(--dc-font-size, 1.05rem);
+  line-height: var(--dc-line-height, 1.75);
+}
+
+[data-editor-font="serif"] .dc-prose {
+  font-family: var(--dc-serif, Georgia, serif);
+}
+
+/* Same column as .dc-prose (72ch in the prose font size) for the title row. */
+.dc-prose-column {
+  font-size: var(--dc-font-size, 1.05rem);
+  max-width: 72ch;
+  margin-inline: auto;
+}
+
+/*
+ * Links in the manuscript (live-pass r2): preflight resets <a> to inherited
+ * color with no underline, so links were invisible. Accent text + underline
+ * (a non-color cue) keeps them visible in all 13 themes.
+ */
+.dc-prose a {
+  color: var(--dc-link, var(--dc-accent-text));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.dc-prose a:hover,
+.dc-prose a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+html.dc-indent-paragraphs .dc-prose p {
+  text-indent: 1.5em;
+}
+
+html.dc-indent-paragraphs .dc-prose p:first-child {
+  text-indent: 0;
+}
+
+/* A multi-paragraph Preview renders its first paragraph inline (see
+   index.css), and inline boxes ignore text-indent: draw the indent. */
+html.dc-indent-paragraphs .dc-prose .dc-rewrite-preview-join:not(.dc-rewrite-preview-join-end):not(:first-child)::before {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+}

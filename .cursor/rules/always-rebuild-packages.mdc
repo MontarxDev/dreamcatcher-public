@@ -1,0 +1,21 @@
+---
+description: Always rebuild AppImage and deb after code changes; publish to AppImage/
+alwaysApply: true
+---
+
+# Always rebuild Linux packages after changes
+
+When the user asks for a code/UI/behavior change (and after implementing it):
+
+1. Run a full Tauri package rebuild (`npm run tauri:build`) so both **deb** and **AppImage** are produced.
+2. Keep **one** of each artifact (remove stale `-fixed` or duplicate AppImages/debs).
+3. Copy the fresh packages into the project-root **`AppImage/`** folder (easy to find at the front of the directory listing):
+
+   - `AppImage/DreamCatcher_0.1.0_amd64.AppImage`
+   - `AppImage/DreamCatcher_0.1.0_amd64.deb`
+
+4. If `CARGO_TARGET_DIR` points at a sandbox cache, copy from that bundle path into both `src-tauri/target/release/bundle/...` (if useful) **and** `AppImage/`.
+
+Do this by default after finishing change work — do not wait for the user to ask “rebuild the AppImage”. Only skip if the user explicitly says not to rebuild, or the change was docs/rules-only with no app binary impact.
+
+Use `required_permissions: ["all"]` for `tauri:build` when needed.

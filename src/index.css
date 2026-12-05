@@ -1,0 +1,1106 @@
+@import "tailwindcss";
+
+/* Older-eyes pass: the two smallest UI sizes are one step larger (12→13px,
+   14→15px). Everything that used text-xs / text-sm follows. */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.45;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/*
+ * shadcn surface defaults. `:where(:root)` has zero specificity, so these are
+ * true fallbacks: any theme declaration in styles/themes.css (`:root`,
+ * `[data-theme]`, `[data-theme="…"]`) wins regardless of stylesheet order.
+ * (index.css loads after themes.css; a plain `:root` here used to clobber the
+ * dark themes' --background/--foreground/--accent/… with these light values.)
+ * The values are the shipped light palette that the pastel themes keep.
+ */
+:where(:root) {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.01 350);
+  --foreground: oklch(0.2 0.02 280);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 280);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 280);
+  --primary: oklch(0.55 0.14 320);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.02 350);
+  --secondary-foreground: oklch(0.3 0.04 280);
+  --muted: oklch(0.95 0.01 350);
+  --muted-foreground: oklch(0.5 0.02 280);
+  --accent: oklch(0.94 0.03 40);
+  --accent-foreground: oklch(0.3 0.04 280);
+  --destructive: oklch(0.55 0.2 25);
+  /* Visible edges on white (was 0.9 — outline buttons vanished on white panels). */
+  --border: oklch(0.72 0.03 330);
+  --input: oklch(0.72 0.03 330);
+  --ring: oklch(0.55 0.14 320);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--dc-sans, "Segoe UI", "Helvetica Neue", Arial, sans-serif);
+  caret-color: var(--dc-accent-text, var(--dc-ink));
+}
+
+::selection {
+  background: color-mix(in oklab, var(--dc-accent, #a78bfa) 32%, transparent);
+  color: var(--dc-ink, inherit);
+}
+
+/* Older-eyes pass: scrollbars are always visible, wide enough to grab and in
+   the theme's accent ink, so "there is more here" never hides. */
+html {
+  scrollbar-width: auto;
+  scrollbar-color: color-mix(in oklab, var(--dc-accent-text, #5b21b6) 62%, transparent)
+    color-mix(in oklab, var(--dc-ink, #3b2f4a) 7%, transparent);
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: color-mix(in oklab, var(--dc-ink, #3b2f4a) 7%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--dc-accent-text, #5b21b6) 62%, transparent) padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dc-accent-text, #5b21b6);
+}
+
+/* Scrolling inside a pane never drags the page/dialog behind it once the pane
+   hits its end (tester: the cleanup Before/After boxes moved the whole page). */
+.overflow-auto,
+.overflow-y-auto,
+.overflow-x-auto,
+.overflow-scroll,
+[data-dc-dialog-body] {
+  overscroll-behavior: contain;
+}
+
+/* "More below / above" cue (ScrollCueHost sets the attributes on any pane
+   that scrolls): the edge where content continues softly fades out. */
+[data-dc-more-below]:not([data-dc-more-above]) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+}
+[data-dc-more-above]:not([data-dc-more-below]) {
+  -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to top, #000 calc(100% - 36px), transparent);
+}
+[data-dc-more-above][data-dc-more-below] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+
+/* Progress bars for AI jobs (AiProgress). */
+.dc-progress-track {
+  background: var(--dc-progress-track);
+}
+.dc-progress-fill {
+  background: var(--dc-progress-fill);
+  transition: transform var(--dc-motion-base, 240ms) var(--dc-ease-standard, ease);
+}
+.dc-progress-indeterminate {
+  background: var(--dc-progress-fill);
+  animation: dc-progress-slide calc(var(--dc-motion-slow, 420ms) * 3.5) var(--dc-ease-standard, ease) infinite;
+}
+@keyframes dc-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* Toasts/notices: a short attention flash when they appear (or change kind). */
+.dc-toast-flash {
+  animation:
+    dc-toast-in var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out),
+    dc-attention var(--dc-motion-attention, 900ms) var(--dc-ease-standard, ease) var(--dc-motion-base, 240ms) 2;
+}
+@keyframes dc-attention {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--dc-accent, #a78bfa) 75%, transparent);
+    filter: brightness(1.08);
+  }
+  60% {
+    box-shadow: 0 0 0 14px color-mix(in oklab, var(--dc-accent, #a78bfa) 0%, transparent);
+    filter: brightness(1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* AI change highlights (cleanup review, AI previews): strong, not pastel. */
+.dc-change-del {
+  background: var(--dc-change-del-bg);
+  color: var(--dc-change-del-fg);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.dc-change-ins {
+  background: var(--dc-change-ins-bg);
+  color: var(--dc-change-ins-fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* Inline rewrite Preview (src/lib/rewritePreview.ts): a read-only widget
+   drawn in place of the hidden original — never document content, so it is
+   never saved or exported. Solid theme tokens keep >= 4.5:1 in all themes. */
+.dc-rewrite-preview {
+  color: var(--dc-rewrite-fg, #5b21b6);
+  background: var(--dc-rewrite-bg, #ebe3fe);
+  box-shadow: inset 0 -2px 0 var(--dc-rewrite-edge, #7c3aed);
+  border-radius: 3px;
+  padding: 0 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: default;
+  user-select: none;
+}
+.dc-rewrite-preview-source,
+.dc-rewrite-preview-source-block {
+  display: none;
+}
+/* Multi-paragraph Preview: first + last paragraph on one line (as after
+   Replace); the block ::after keeps the usual gap below the joined line. */
+.dc-prose .dc-spell-miss {
+  text-decoration: underline wavy #c4554a;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.dc-prose .dc-rewrite-preview-join {
+  display: inline;
+  margin: 0;
+}
+.dc-prose .dc-rewrite-preview-join-end::after {
+  content: "";
+  display: block;
+  margin-bottom: 0.85em;
+}
+
+/* Offline / caution banners (AI offline, busy, warnings) */
+.dc-banner-warn {
+  background: var(--dc-warn-bg, #fffbeb);
+  color: var(--dc-warn-fg, #78350f);
+  box-shadow: inset 0 0 0 1px var(--dc-warn-border, #fde68a);
+}
+
+/* History / rewrite word-diff "added" tokens */
+.dc-diff-add {
+  border-radius: 0.125rem;
+  background: var(--dc-rewrite-bg, #ebe3fe);
+  color: var(--dc-rewrite-fg, #5b21b6);
+}
+
+/* History / rewrite word-diff deletions (struck + muted) */
+.dc-diff-del {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  /* No opacity dimming: muted ink alone keeps struck words >= 4.5:1. */
+  color: var(--dc-ink-muted, #6b5f7a);
+}
+
+/* Story Bible entity detection underlines */
+.dc-bible-hit {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--dc-accent, #a855f7) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  cursor: help;
+}
+
+.dc-prose {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--dc-ink, #3b2f4a);
+  max-width: 72ch;
+  margin-inline: auto;
+}
+
+.dc-prose:focus,
+.dc-prose:focus-visible {
+  outline: none;
+}
+
+.dc-prose-frame:focus-within {
+  outline: 2px solid var(--dc-ring, var(--dc-accent));
+  outline-offset: 2px;
+}
+
+:where(
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="separator"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--dc-ring, var(--dc-accent));
+  outline-offset: 2px;
+}
+
+.dc-icon-btn {
+  display: inline-flex;
+  min-height: var(--dc-control-md, 2rem);
+  min-width: var(--dc-control-md, 2rem);
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--dc-ink-muted);
+  transition:
+    background-color var(--dc-motion-fast, 150ms),
+    color var(--dc-motion-fast, 150ms);
+}
+
+/* Compact icon button: 28px target inside dense panels (never below 24px). */
+.dc-icon-btn-sm {
+  display: inline-flex;
+  min-height: var(--dc-control-sm, 1.75rem);
+  min-width: var(--dc-control-sm, 1.75rem);
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  /* Colour is inherited on purpose: callers set text-[danger] / muted / opacity. */
+  transition:
+    background-color var(--dc-motion-fast, 150ms),
+    color var(--dc-motion-fast, 150ms);
+}
+
+.dc-icon-btn-sm:hover:not(:disabled) {
+  background: var(--dc-hover-fill);
+}
+
+.dc-icon-btn-sm:disabled {
+  opacity: 0.4;
+}
+
+/* One icon stroke weight for every lucide icon (they default to 2). */
+svg.lucide {
+  stroke-width: var(--dc-icon-stroke, 1.75);
+}
+
+/* One switch size (Story Bible toggle in sidebar + modal). */
+.dc-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--dc-switch-w, 2.75rem);
+  height: var(--dc-switch-h, 1.5rem);
+  border-radius: 9999px;
+  transition: background-color var(--dc-motion-fast, 150ms);
+}
+
+.dc-switch > span {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: calc(var(--dc-switch-h, 1.5rem) - 0.25rem);
+  height: calc(var(--dc-switch-h, 1.5rem) - 0.25rem);
+  border-radius: 9999px;
+  background: var(--dc-panel-solid, #fff);
+  transition: transform var(--dc-motion-fast, 150ms);
+}
+
+.dc-switch[aria-checked="true"] > span {
+  transform: translateX(calc(var(--dc-switch-w, 2.75rem) - var(--dc-switch-h, 1.5rem)));
+}
+
+.dc-icon-btn:hover:not(:disabled) {
+  background: var(--dc-hover-fill);
+  color: var(--dc-ink);
+}
+
+.dc-icon-btn:active:not(:disabled) {
+  background: color-mix(in oklab, var(--dc-ink) 14%, transparent);
+}
+
+.dc-icon-btn:disabled {
+  opacity: 0.4;
+}
+
+.dc-tool,
+.dc-pill {
+  background: var(--dc-panel-solid);
+  color: var(--dc-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  box-shadow: var(--dc-shadow-sm);
+  transition:
+    box-shadow var(--dc-motion-fast, 150ms),
+    color var(--dc-motion-fast, 150ms),
+    background-color var(--dc-motion-fast, 150ms);
+}
+
+.dc-tool {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+/* Drops from the toggle. Scroll lives on this box, not the window edge. */
+.dc-anchored-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--dc-z-dropdown, 60);
+  margin-top: 0.5rem;
+  width: min(26rem, calc(100vw - 1.5rem));
+  /* 28rem cut the Brainstorm tiles ("Something Else" half hidden); FloatingLayer still
+     shrinks this to the room left in the window, and the fade below signals more. */
+  max-height: min(85vh, 34rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Taller host (More Tools → Analyze): keeps Quick update and Start in view @720p. */
+.dc-anchored-menu[data-tall="true"] {
+  max-height: min(90vh, 40rem);
+}
+
+/* Scroll cue: a soft fade pinned to the bottom edge of a scrolling popover. It takes no
+   layout space (height cancels margin), and sits over the menu's own bottom padding. */
+.dc-anchored-menu::after,
+.dc-float-menu::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: 1.25rem;
+  margin-top: -1.25rem;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--dc-panel-solid, #fff));
+}
+
+.dc-anchored-menu[data-align="end"] {
+  left: auto;
+  right: 0;
+}
+
+/* Selection menus: caller sets top/left in viewport coordinates. */
+.dc-float-menu {
+  position: fixed;
+  z-index: var(--dc-z-dropdown, 60);
+  width: min(26rem, calc(100vw - 1.5rem));
+  max-height: min(80vh, 34rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dc-tool[data-open="true"],
+.dc-pill[aria-expanded="true"] {
+  color: var(--dc-accent-text);
+  box-shadow:
+    var(--dc-shadow-sm),
+    inset 0 0 0 1.5px var(--dc-accent);
+}
+
+.dc-tool .dc-icon-btn {
+  border-radius: 0;
+  color: inherit;
+  min-width: 2rem;
+}
+
+.dc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.375rem 0.75rem;
+}
+
+.dc-pill:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--dc-panel-solid) 88%, var(--dc-ink));
+}
+
+.dc-pill:disabled {
+  opacity: 0.45;
+}
+
+.dc-menu {
+  border-radius: 0.75rem;
+  border: 1px solid var(--dc-border);
+  background: var(--dc-panel-solid);
+  color: var(--dc-ink);
+  box-shadow: var(--dc-shadow-md);
+}
+
+.dc-mode-chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--dc-ink-muted);
+  background: color-mix(in oklab, var(--dc-panel-solid) 72%, transparent);
+  box-shadow: inset 0 0 0 1px var(--dc-border);
+  transition:
+    background-color var(--dc-motion-fast, 150ms),
+    color var(--dc-motion-fast, 150ms);
+}
+
+.dc-mode-chip:hover {
+  color: var(--dc-ink);
+  background: var(--dc-panel-solid);
+}
+
+.dc-chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  /* WCAG 2.5.8: at least a 24px target for compact chrome buttons. */
+  min-height: var(--dc-control-min, 1.5rem);
+  min-width: var(--dc-control-min, 1.5rem);
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--dc-ink-muted);
+  transition:
+    background-color var(--dc-motion-fast, 150ms),
+    color var(--dc-motion-fast, 150ms);
+}
+
+.dc-chrome-btn:hover {
+  background: var(--dc-hover-fill);
+  color: var(--dc-ink);
+}
+
+.dc-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--dc-border);
+  background: var(--dc-panel);
+  color: var(--dc-ink);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.dc-field::placeholder {
+  color: var(--dc-placeholder);
+}
+
+.dc-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  accent-color: var(--dc-accent, #a78bfa);
+}
+
+
+
+.dc-prose p {
+  margin: 0 0 0.85em;
+}
+
+.dc-prose h1 {
+  font-family: var(--dc-serif, Georgia, serif);
+  font-size: 1.85rem;
+  margin: 0.6em 0 0.4em;
+}
+
+.dc-prose h2 {
+  font-family: var(--dc-serif, Georgia, serif);
+  font-size: 1.45rem;
+  margin: 0.6em 0 0.35em;
+}
+
+.dc-prose h3 {
+  font-family: var(--dc-serif, Georgia, serif);
+  font-size: 1.2rem;
+  margin: 0.5em 0 0.3em;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  color: var(--dc-placeholder, color-mix(in oklab, var(--dc-ink, #3b2f4a) 75%, transparent));
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.dc-dictation-placeholder {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  margin: 0 0.15em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dc-dictation-provisional {
+  color: var(--dc-provisional, rgba(100, 100, 110, 0.72));
+  font-style: italic;
+}
+
+.dc-dictation-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.95em;
+}
+
+.dc-dictation-bar {
+  display: inline-block;
+  width: 3px;
+  height: 0.35em;
+  border-radius: 1px;
+  background: rgba(120, 120, 130, 0.55);
+  animation: dc-dictation-bar 0.9s ease-in-out infinite;
+}
+
+.dc-dictation-bar:nth-child(2) {
+  animation-delay: 0.15s;
+  height: 0.7em;
+}
+
+.dc-dictation-bar:nth-child(3) {
+  animation-delay: 0.3s;
+  height: 0.5em;
+}
+
+.dc-dictation-bars-paused .dc-dictation-bar {
+  animation: none;
+  opacity: 0.55;
+}
+
+@keyframes dc-dictation-bar {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .dc-tool-enter,
+  .dc-dictation-bar,
+  .dc-toast-in,
+  .dc-overlay-scrim,
+  .dc-overlay-panel,
+  .dc-sidebar-in-left,
+  .dc-sidebar-in-right,
+  .dc-sidebar-out-left,
+  .dc-sidebar-out-right,
+  .dc-swap-in,
+  .dc-card-enter,
+  .dc-home-card,
+  .dc-row-enter,
+  .dc-row-leave,
+  .dc-status-fade,
+  .dc-num-tick,
+  .dc-thinking-spin,
+  .dc-thinking-label::after {
+    animation: none !important;
+  }
+
+  .dc-thinking-label::after {
+    opacity: 0;
+  }
+
+  /* No flash or sliding bar: a static heavy outline marks new notices instead. */
+  .dc-toast-flash {
+    animation: none !important;
+    outline: 3px solid var(--dc-accent-text, #5b21b6);
+    outline-offset: 2px;
+  }
+  .dc-progress-indeterminate {
+    animation: none !important;
+    width: 100%;
+    opacity: 0.45;
+  }
+}
+
+@keyframes dc-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dc-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dc-tool-enter {
+  animation: dc-scale-in var(--dc-motion-enter, 180ms) var(--dc-ease-enter, ease-out);
+}
+
+.dc-toast-in {
+  animation: dc-toast-in var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out);
+}
+
+@keyframes dc-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dc-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dc-dialog-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.dc-overlay-scrim[data-phase="in"] {
+  animation: dc-fade-in var(--dc-motion-enter, 180ms) var(--dc-ease-enter, ease-out);
+}
+
+.dc-overlay-scrim[data-phase="out"] {
+  animation: dc-fade-out var(--dc-motion-exit, 168ms) var(--dc-ease-exit, ease-in) forwards;
+}
+
+.dc-overlay-panel[data-phase="in"] {
+  animation: dc-dialog-in var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out);
+}
+
+.dc-overlay-panel[data-phase="out"] {
+  animation: dc-dialog-out var(--dc-motion-exit, 168ms) var(--dc-ease-exit, ease-in) forwards;
+}
+
+@keyframes dc-sidebar-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dc-sidebar-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dc-sidebar-out-left {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes dc-sidebar-out-right {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.dc-sidebar-in-left {
+  animation: dc-sidebar-in-left var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out);
+}
+
+.dc-sidebar-in-right {
+  animation: dc-sidebar-in-right var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out);
+}
+
+.dc-sidebar-out-left {
+  animation: dc-sidebar-out-left var(--dc-motion-base, 240ms) var(--dc-ease-exit, ease-in) forwards;
+}
+
+.dc-sidebar-out-right {
+  animation: dc-sidebar-out-right var(--dc-motion-base, 240ms) var(--dc-ease-exit, ease-in) forwards;
+}
+
+@keyframes dc-swap-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dc-swap-x, 6px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dc-swap-in {
+  animation: dc-swap-in var(--dc-motion-swap, 160ms) var(--dc-ease-enter, ease-out);
+}
+
+@keyframes dc-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dc-card-enter,
+.dc-home-card,
+.dc-row-enter {
+  animation: dc-card-enter var(--dc-motion-enter, 180ms) var(--dc-ease-enter, ease-out) both;
+}
+
+@keyframes dc-row-leave {
+  to {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+.dc-row-leave {
+  animation: dc-row-leave var(--dc-motion-fast, 150ms) var(--dc-ease-exit, ease-in) forwards;
+}
+
+@keyframes dc-status-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dc-status-fade {
+  animation: dc-status-fade var(--dc-motion-fast, 150ms) var(--dc-ease-standard, ease);
+}
+
+@keyframes dc-num-tick {
+  from {
+    transform: translateY(4px);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.dc-num-tick {
+  animation: dc-num-tick var(--dc-motion-fast, 150ms) var(--dc-ease-enter, ease-out);
+}
+
+@keyframes dc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dc-thinking-spin {
+  animation: dc-spin var(--dc-motion-slow, 420ms) linear infinite;
+}
+
+.dc-thinking-label {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.dc-thinking-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--dc-ink, #3b2f4a) 28%, transparent),
+    transparent
+  );
+  transform: translateX(-120%);
+  animation: dc-sheen var(--dc-motion-slow, 420ms) var(--dc-ease-standard, ease) infinite;
+  pointer-events: none;
+}
+
+@keyframes dc-sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+.dc-home-fallback {
+  position: absolute;
+  inset: 0;
+  background: var(--dc-gradient);
+  pointer-events: none;
+}
+
+
+
+/* Skip link: off-screen until it takes keyboard focus. */
+.dc-skip-link {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 300;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: var(--dc-panel-solid, #fff);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--dc-ink);
+  box-shadow: var(--dc-shadow-md);
+}
+
+.dc-skip-link:focus {
+  transform: none;
+}
+
+/*
+ * Checkboxes and radios: a 20px control on a 24px row (WCAG 2.5.8), accent drawn
+ * from the readable accent text colour instead of the pale brand wisteria.
+ */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  accent-color: var(--dc-accent-text, var(--dc-accent));
+}
+
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+  min-height: var(--dc-control-min, 1.5rem);
+}
+
+/*
+ * One floor for every button (WCAG 2.5.8 / audit F14+F15): the many hand-sized chips and
+ * text buttons (Unpin, Suggest, Insert into editor, rewrite chips...) were 18-22px tall.
+ * :where() keeps specificity at zero, so any explicit size utility still wins; only
+ * buttons that never set a height are lifted to the 24px control floor.
+ */
+:where(button:not([data-inline], [role="tab"], [role="switch"], [role="menuitem"])) {
+  min-height: var(--dc-control-min, 1.5rem);
+}
+
+/* App-wide icon tooltip. Above confirms so a dialog never clips it. */
+.dc-tooltip {
+  position: fixed;
+  z-index: calc(var(--dc-z-confirm, 200) + 10);
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--dc-radius-sm, 0.5rem);
+  background: var(--dc-ink, #3b2f4a);
+  color: var(--dc-panel-solid, #fff);
+  box-shadow: var(--dc-shadow-md);
+  font-family: var(--dc-sans, "Segoe UI", sans-serif);
+  font-size: var(--dc-text-xs, 0.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  opacity: 0;
+}
+
+.dc-tooltip[data-ready="true"] {
+  opacity: 1;
+  animation: dc-tooltip-in var(--dc-motion-fast, 150ms) var(--dc-ease-enter, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@keyframes dc-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-tooltip[data-ready="true"] {
+    animation: none;
+  }
+}
+
+/* Focus mode: chrome fades while typing in the manuscript (typingFade.ts). */
+.dc-fade-on-type {
+  transition: opacity 400ms ease;
+}
+html[data-dc-typing="1"] .dc-fade-on-type {
+  opacity: 0.06;
+}
+html[data-dc-typing="1"] .dc-fade-on-type:hover,
+html[data-dc-typing="1"] .dc-fade-on-type:focus-within {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-fade-on-type {
+    transition: none;
+  }
+}
+
+/* Repetition checker: quieter than spell-check (dotted, muted). */
+.dc-prose .dc-repeat {
+  text-decoration: underline dotted color-mix(in srgb, var(--dc-ink-muted, #888) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* /beat notes: a quiet planning line, never exported. */
+.dc-prose .dc-beat {
+  margin: 0.5em 0;
+  padding: 0.15em 0.6em;
+  border-left: 3px solid var(--dc-accent, #7c5cd6);
+  color: var(--dc-ink-muted, #777);
+  font-style: italic;
+  font-size: 0.92em;
+}
+.dc-prose .dc-beat::before {
+  content: "Beat · ";
+  font-style: normal;
+  font-weight: 600;
+}
+.dc-prose .dc-beat[data-collapsed="true"] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.75;
+}
+
+/* Large-text mode (Settings → Appearance): ~120% UI text via the root size
+   (Tailwind spacing and type are rem-based, so everything scales together),
+   thicker focus rings and no thin weights. Independent of the theme. */
+html.dc-large-text {
+  font-size: 118.75%;
+}
+html.dc-large-text :focus-visible {
+  outline: 3px solid var(--dc-accent-text);
+  outline-offset: 2px;
+}
+/* Dialogs take focus themselves on open (OverlayDialog initialFocus): no ring
+   on the dialog box; its buttons still show one when reached with Tab. */
+.dc-overlay-panel:focus,
+html.dc-large-text .dc-overlay-panel:focus-visible {
+  outline: none;
+}
+html.dc-large-text .font-thin,
+html.dc-large-text .font-extralight,
+html.dc-large-text .font-light {
+  font-weight: 400;
+}
+html.dc-large-text .opacity-60,
+html.dc-large-text .opacity-70 {
+  opacity: 0.9;
+}

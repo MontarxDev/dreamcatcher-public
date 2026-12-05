@@ -1,0 +1,1136 @@
+/* First-run tutorial. Theme tokens only, so light and dark themes share one pass.
+   Motion lives on .dc-tutorial-anim and .dc-swap-in; both stop under reduced motion.
+   Illustrative timings are multiples of --dc-motion-* so they stay in the same family. */
+
+.dc-tutorial-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: clamp(22rem, 78vh, 36rem);
+  max-height: min(92vh, 40rem);
+  overflow: hidden;
+  border-radius: var(--dc-radius-lg);
+  border: 1px solid var(--dc-border);
+  background-color: var(--dc-panel-solid);
+  background-image:
+    radial-gradient(
+      70% 48% at 0% 0%,
+      color-mix(in oklab, var(--dc-accent) 16%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      50% 40% at 100% 100%,
+      color-mix(in oklab, var(--dc-accent-text) 10%, transparent),
+      transparent 62%
+    );
+  color: var(--dc-ink);
+  box-shadow: var(--dc-shadow-md);
+}
+
+.dc-tutorial-header {
+  padding: 1.2rem 1.45rem 0.15rem;
+}
+
+.dc-tutorial-kicker-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dc-tutorial-kicker {
+  margin: 0;
+  font-size: var(--dc-text-xs);
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dc-accent-text);
+}
+
+.dc-tutorial-count {
+  margin: 0;
+  font-size: var(--dc-text-sm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--dc-ink-muted);
+}
+
+.dc-tutorial-count strong {
+  color: var(--dc-ink);
+  font-weight: 650;
+}
+
+.dc-tutorial-panel h2 {
+  margin: 0.2rem 0 0;
+  font-family: var(--dc-serif);
+  font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-meter {
+  height: 3px;
+  margin-top: 0.85rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--dc-track, color-mix(in oklab, var(--dc-ink) 12%, transparent));
+}
+
+.dc-tutorial-meter > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--dc-accent);
+  transform-origin: left center;
+  transition: transform var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out);
+}
+
+.dc-tutorial-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dc-tutorial-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.85rem 1.45rem 0.35rem;
+}
+
+.dc-tutorial-swap {
+  min-height: 100%;
+}
+
+.dc-tutorial-scene {
+  min-height: 100%;
+}
+
+.dc-tutorial-split {
+  display: grid;
+  grid-template-columns: minmax(8.75rem, 0.82fr) minmax(0, 1.25fr);
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.dc-tutorial-copy {
+  min-width: 0;
+}
+
+.dc-tutorial-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.2rem 1.05rem;
+  border-top: 1px solid var(--dc-border);
+}
+
+.dc-tutorial-nav {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.dc-tutorial-dots {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 0;
+}
+
+.dc-tutorial-dots::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.7rem;
+  left: 0.7rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--dc-border);
+  transform: translateY(-50%);
+}
+
+.dc-tutorial-dot {
+  position: relative;
+  z-index: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dc-tutorial-dot:focus-visible {
+  outline: 2px solid var(--dc-accent-text);
+  outline-offset: 2px;
+}
+
+.dc-tutorial-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 999px;
+  background: var(--dc-panel-solid);
+  box-shadow: inset 0 0 0 1.5px var(--dc-ink-muted);
+  transition:
+    transform var(--dc-motion-fast, 150ms) var(--dc-ease-enter, ease-out),
+    background-color var(--dc-motion-fast, 150ms) var(--dc-ease-standard, ease);
+}
+
+.dc-tutorial-dot[data-complete="true"]::before {
+  background: var(--dc-accent);
+  box-shadow: none;
+}
+
+.dc-tutorial-dot[aria-current="true"]::before {
+  width: 1.15rem;
+  height: 0.42rem;
+  margin: -0.21rem 0 0 -0.575rem;
+  background: var(--dc-accent);
+  box-shadow: none;
+}
+
+.dc-tutorial-body {
+  margin: 0 0 0.8rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--dc-ink);
+}
+
+/* —— Dedication —— */
+.dc-tutorial-dedication-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  text-align: center;
+  padding: 0.25rem 0.5rem 0.75rem;
+}
+
+.dc-tutorial-dedication {
+  max-width: 28rem;
+  margin: 0.15rem 0 0;
+  font-family: var(--dc-serif);
+  font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-dedication-rule {
+  display: block;
+  width: 3.25rem;
+  height: 1px;
+  margin: 0.75rem auto;
+  background: var(--dc-accent);
+}
+
+.dc-tutorial-dedication-sub {
+  display: block;
+  font-size: 0.92em;
+  font-style: italic;
+  color: var(--dc-ink-muted);
+}
+
+/* —— Art wells —— */
+.dc-tutorial-art {
+  margin: 0;
+  padding: 0.65rem 0.55rem 0.35rem;
+  border-radius: var(--dc-radius-lg);
+  border: 1px solid var(--dc-border);
+  background:
+    radial-gradient(
+      90% 80% at 50% 0%,
+      color-mix(in oklab, var(--dc-accent) 26%, transparent),
+      transparent 62%
+    ),
+    var(--dc-tool-bar);
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-art-plain {
+  width: min(100%, 20rem);
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.dc-tutorial-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dc-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dc-stroke-soft {
+  fill: none;
+  stroke: color-mix(in oklab, var(--dc-ink) 42%, transparent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dc-stroke-accent {
+  fill: none;
+  stroke: var(--dc-accent-text);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dc-fill-accent {
+  fill: var(--dc-accent);
+}
+
+.dc-fill-soft {
+  fill: color-mix(in oklab, var(--dc-accent) 28%, var(--dc-panel-solid));
+}
+
+.dc-fill-paper {
+  fill: var(--dc-panel-solid);
+}
+
+.dc-fill-bar {
+  fill: var(--dc-tool-bar);
+}
+
+.dc-tutorial-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.dc-tutorial-draw.dc-tutorial-anim {
+  animation: dc-tutorial-draw calc(var(--dc-motion-slow, 420ms) * 2.2) var(--dc-ease-enter, ease-out) both;
+}
+
+.dc-tutorial-star.dc-tutorial-anim {
+  animation: dc-tutorial-twinkle calc(var(--dc-motion-slow, 420ms) * 4) var(--dc-ease-standard, ease) infinite;
+}
+
+.dc-tutorial-feather {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.dc-tutorial-feather.dc-tutorial-anim {
+  animation: dc-tutorial-sway calc(var(--dc-motion-slow, 420ms) * 6) var(--dc-ease-standard, ease) infinite;
+}
+
+.dc-tutorial-swipe {
+  opacity: 0.55;
+  transform-origin: left center;
+}
+
+.dc-tutorial-swipe.dc-tutorial-anim {
+  animation: dc-tutorial-swipe calc(var(--dc-motion-slow, 420ms) * 2) var(--dc-ease-enter, ease-out) both;
+}
+
+.dc-tutorial-seal.dc-tutorial-anim {
+  animation: dc-tutorial-pop calc(var(--dc-motion-base, 240ms) * 1.5) var(--dc-ease-enter, ease-out) both;
+}
+
+/* —— Mocks —— */
+.dc-tutorial-mock {
+  border-radius: var(--dc-radius-md);
+  border: 1px solid var(--dc-border);
+  background: var(--dc-surface);
+  padding: 0.85rem 0.95rem;
+  box-shadow: var(--dc-shadow-sm);
+}
+
+.dc-tutorial-brand-mark {
+  font-family: var(--dc-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.dc-tutorial-shelf-chrome,
+.dc-tutorial-home-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dc-tutorial-shelf-label {
+  font-size: var(--dc-text-xs);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dc-ink-muted);
+}
+
+.dc-tutorial-shelf-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-radius: var(--dc-radius-sm);
+  border: 1px dashed color-mix(in oklab, var(--dc-accent) 45%, var(--dc-border));
+  background: color-mix(in oklab, var(--dc-panel-solid) 72%, var(--dc-tool-bar));
+  padding: 0.7rem 0.8rem 0.75rem;
+}
+
+.dc-tutorial-shelf-rail {
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--dc-accent) 55%, var(--dc-border));
+}
+
+.dc-tutorial-shelf-ghosts {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+}
+
+.dc-tutorial-spine {
+  width: 0.8rem;
+  height: 1.85rem;
+  border-radius: 0.15rem 0.15rem 0.05rem 0.05rem;
+  background: color-mix(in oklab, var(--dc-accent) 35%, var(--dc-tool-bar));
+}
+
+.dc-tutorial-spine.dc-tutorial-anim {
+  animation: dc-tutorial-rise var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.dc-tutorial-spine-tall {
+  height: 2.3rem;
+  background: color-mix(in oklab, var(--dc-ink) 18%, var(--dc-tool-bar));
+}
+
+.dc-tutorial-shelf-empty {
+  margin: 0;
+  font-size: var(--dc-text-sm);
+  font-style: italic;
+  color: var(--dc-ink-muted);
+}
+
+.dc-tutorial-cue,
+.dc-tutorial-pulse {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  border-radius: 999px;
+  border: none;
+  background: var(--dc-accent);
+  color: var(--dc-on-accent);
+  font-size: var(--dc-text-sm);
+  font-weight: 650;
+  padding: 0.35rem 0.85rem;
+}
+
+.dc-tutorial-pulse.dc-tutorial-anim {
+  animation: dc-tutorial-pulse calc(var(--dc-motion-slow, 420ms) * 3.6) var(--dc-ease-standard, ease) infinite;
+}
+
+.dc-tutorial-home {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.dc-tutorial-home-chip {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--dc-accent) 18%, transparent);
+  color: var(--dc-accent-text);
+  font-size: var(--dc-text-xs);
+  font-weight: 650;
+  padding: 0.18rem 0.55rem;
+}
+
+.dc-tutorial-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.dc-tutorial-home-card {
+  display: flex;
+  min-height: 5.4rem;
+  flex-direction: column;
+  gap: 0.28rem;
+  border-radius: var(--dc-radius-sm);
+  border: 1px solid var(--dc-border);
+  background: var(--dc-panel-solid);
+  padding: 0.45rem 0.5rem 0.5rem;
+}
+
+.dc-tutorial-home-card.dc-tutorial-anim {
+  animation: dc-tutorial-rise var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--dc-motion-fast, 150ms) / 2);
+}
+
+.dc-tutorial-card-stripe {
+  height: 0.28rem;
+  width: 42%;
+  border-radius: 999px;
+  background: var(--dc-accent);
+}
+
+.dc-tutorial-card-stripe-alt {
+  width: 28%;
+  background: color-mix(in oklab, var(--dc-ink) 35%, var(--dc-accent));
+}
+
+.dc-tutorial-card-title {
+  font-family: var(--dc-serif);
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-card-meta {
+  margin-top: auto;
+  font-size: var(--dc-text-xs);
+  color: var(--dc-ink-muted);
+}
+
+.dc-tutorial-home-card-cta {
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--dc-accent) 50%, var(--dc-border));
+  background: color-mix(in oklab, var(--dc-accent) 8%, var(--dc-panel-solid));
+}
+
+.dc-tutorial-hint {
+  font-size: var(--dc-text-xs);
+  color: var(--dc-ink-muted);
+}
+
+/* —— Desk mock —— */
+.dc-tutorial-desk {
+  display: grid;
+  grid-template-columns: 1fr minmax(5.5rem, 6.75rem);
+  gap: 0.45rem 0.6rem;
+}
+
+.dc-tutorial-chapters,
+.dc-tutorial-pins {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.dc-tutorial-chapter,
+.dc-tutorial-pin {
+  border-radius: 999px;
+  background: var(--dc-hover-fill);
+  color: var(--dc-ink);
+  font-size: var(--dc-text-xs);
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+}
+
+.dc-tutorial-chapter-active,
+.dc-tutorial-pin-active {
+  background: color-mix(in oklab, var(--dc-accent) 20%, transparent);
+  color: var(--dc-accent-text);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--dc-accent) 45%, transparent);
+}
+
+.dc-tutorial-editor-pane {
+  min-height: 5.5rem;
+  border-radius: var(--dc-radius-sm);
+  border: 1px solid var(--dc-border);
+  background: var(--dc-panel-solid);
+  padding: 0.7rem 0.75rem;
+}
+
+.dc-tutorial-editor-rule {
+  width: 2.25rem;
+  height: 3px;
+  margin-bottom: 0.5rem;
+  border-radius: 999px;
+  background: var(--dc-accent);
+}
+
+.dc-tutorial-editor-line {
+  margin: 0 0 0.3rem;
+  font-family: var(--dc-serif);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-editor-line-muted {
+  color: var(--dc-ink-muted);
+}
+
+.dc-tutorial-caret {
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--dc-accent-text);
+}
+
+.dc-tutorial-caret.dc-tutorial-anim {
+  animation: dc-tutorial-caret calc(var(--dc-motion-slow, 420ms) * 2.4) steps(1) infinite;
+}
+
+.dc-tutorial-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  border-radius: var(--dc-radius-sm);
+  border: 1px dashed var(--dc-border);
+  background: color-mix(in oklab, var(--dc-panel-solid) 80%, var(--dc-tool-bar));
+  padding: 0.5rem 0.45rem;
+  font-size: var(--dc-text-xs);
+  line-height: 1.35;
+  color: var(--dc-ink-muted);
+}
+
+.dc-tutorial-history strong {
+  color: var(--dc-ink);
+  font-size: var(--dc-text-xs);
+}
+
+.dc-tutorial-history-item {
+  border-radius: var(--dc-radius-sm);
+  background: var(--dc-surface);
+  padding: 0.28rem 0.35rem;
+}
+
+.dc-tutorial-history-item.dc-tutorial-anim {
+  animation: dc-tutorial-rise var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out) both;
+  animation-delay: calc(0.12s + var(--i, 0) * 90ms);
+}
+
+/* —— Selection hero mock —— */
+.dc-tutorial-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dc-tutorial-manuscript {
+  margin: 0;
+  font-family: var(--dc-serif);
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-highlight {
+  border-radius: 0.15em;
+  padding: 0 0.12em;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--dc-accent) 42%, transparent),
+    color-mix(in oklab, var(--dc-accent) 42%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 72%;
+  background-color: transparent;
+  color: inherit;
+}
+
+.dc-tutorial-highlight.dc-tutorial-anim {
+  animation: dc-tutorial-highlight calc(var(--dc-motion-slow, 420ms) * 2.4) var(--dc-ease-enter, ease-out) both;
+}
+
+.dc-tutorial-selection-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+  align-self: flex-start;
+  max-width: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--dc-border);
+  background: var(--dc-panel-solid);
+  padding: 0.28rem 0.35rem;
+  box-shadow: var(--dc-shadow-sm);
+}
+
+.dc-tutorial-selection-pill.dc-tutorial-anim {
+  animation: dc-tutorial-menu-in var(--dc-motion-enter, 180ms) var(--dc-ease-enter, ease-out) 0.28s both;
+}
+
+.dc-tutorial-tool {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.5rem;
+  font-size: var(--dc-text-xs);
+  font-weight: 600;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-tool.dc-tutorial-anim {
+  animation: dc-tutorial-rise var(--dc-motion-fast, 150ms) var(--dc-ease-enter, ease-out) both;
+  animation-delay: calc(0.34s + var(--i, 0) * 45ms);
+}
+
+.dc-tutorial-tool-active {
+  background: color-mix(in oklab, var(--dc-accent) 22%, transparent);
+  color: var(--dc-accent-text);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--dc-accent) 40%, transparent);
+}
+
+.dc-tutorial-rewrite-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.15rem;
+  border-top: 1px solid var(--dc-border);
+}
+
+.dc-tutorial-rewrite-label {
+  font-size: var(--dc-text-xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dc-accent-text);
+}
+
+.dc-tutorial-rewrite-line {
+  margin: 0;
+  font-family: var(--dc-serif);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--dc-ink-muted);
+}
+
+.dc-tutorial-rewrite-line.dc-tutorial-anim {
+  animation: dc-tutorial-reveal calc(var(--dc-motion-slow, 420ms) * 2.6) var(--dc-ease-enter, ease-out) 0.55s both;
+}
+
+/* —— Bible mock —— */
+.dc-tutorial-bible-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.dc-tutorial-bible-card,
+.dc-tutorial-coach-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-radius: var(--dc-radius-md);
+  border: 1px solid var(--dc-border);
+  background: var(--dc-surface);
+  padding: 0.75rem 0.8rem;
+  font-size: var(--dc-text-sm);
+}
+
+.dc-tutorial-bible-card.dc-tutorial-anim,
+.dc-tutorial-coach-card.dc-tutorial-anim {
+  animation: dc-tutorial-rise var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.dc-tutorial-bible-card strong,
+.dc-tutorial-coach-card strong {
+  font-family: var(--dc-serif);
+  font-size: 0.98rem;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-card-kicker {
+  font-size: var(--dc-text-xs);
+  color: var(--dc-ink-muted);
+}
+
+.dc-tutorial-bible-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1rem;
+  color: var(--dc-ink);
+  line-height: 1.45;
+}
+
+.dc-tutorial-coach-note {
+  margin: 0.25rem 0 0;
+  border-radius: var(--dc-radius-sm);
+  background: color-mix(in oklab, var(--dc-accent) 16%, transparent);
+  padding: 0.45rem 0.55rem;
+  font-size: var(--dc-text-xs);
+  line-height: 1.4;
+  color: var(--dc-ink);
+}
+
+/* —— Ready / celebration —— */
+.dc-tutorial-ready {
+  display: flex;
+  flex-direction: column;
+}
+
+.dc-tutorial-celebrate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 8.75rem;
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+  border-radius: var(--dc-radius-lg);
+  border: 1px solid var(--dc-border);
+  background:
+    radial-gradient(
+      70% 90% at 50% 42%,
+      color-mix(in oklab, var(--dc-accent) 32%, transparent),
+      transparent 68%
+    ),
+    var(--dc-tool-bar);
+}
+
+.dc-tutorial-celebrate .dc-tutorial-art-plain {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 11.5rem);
+}
+
+.dc-tutorial-confetti {
+  position: absolute;
+  top: 0.35rem;
+  z-index: 2;
+  width: 0.38rem;
+  height: 0.62rem;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dc-tutorial-confetti[data-shape="round"] {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+}
+
+.dc-tutorial-confetti[data-tone="accent"] {
+  background: var(--dc-accent);
+}
+
+.dc-tutorial-confetti[data-tone="ink"] {
+  background: var(--dc-accent-text);
+}
+
+.dc-tutorial-confetti[data-tone="paper"] {
+  background: var(--dc-panel-solid);
+  box-shadow: inset 0 0 0 1px var(--dc-accent);
+}
+
+.dc-tutorial-confetti.dc-tutorial-anim {
+  animation: dc-tutorial-confetti calc(var(--dc-motion-slow, 420ms) * 3.4) var(--dc-ease-standard, ease) both;
+}
+
+.dc-tutorial-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--dc-ink);
+}
+
+.dc-tutorial-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.dc-tutorial-checklist li.dc-tutorial-anim {
+  animation: dc-tutorial-rise var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out) both;
+  animation-delay: calc(0.2s + var(--i, 0) * 80ms);
+}
+
+.dc-tutorial-check {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+}
+
+.dc-tutorial-check circle {
+  fill: color-mix(in oklab, var(--dc-accent) 18%, transparent);
+  stroke: var(--dc-accent-text);
+  stroke-width: 1.25;
+}
+
+.dc-tutorial-check path {
+  fill: none;
+  stroke: var(--dc-accent-text);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.dc-tutorial-checklist li.dc-tutorial-anim .dc-tutorial-check path {
+  animation: dc-tutorial-draw var(--dc-motion-base, 240ms) var(--dc-ease-enter, ease-out) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 80ms);
+}
+
+.dc-tutorial-replay-tip {
+  margin: 0;
+  border-radius: var(--dc-radius-sm);
+  border: 1px solid var(--dc-border);
+  background: color-mix(in oklab, var(--dc-accent) 10%, var(--dc-surface));
+  padding: 0.6rem 0.8rem;
+  font-size: var(--dc-text-sm);
+  color: var(--dc-ink-muted);
+}
+
+/* —— Keyframes. Transform and opacity, plus the two illustrative reveals. —— */
+@keyframes dc-tutorial-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dc-tutorial-twinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dc-tutorial-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes dc-tutorial-swipe {
+  from {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+  to {
+    opacity: 0.55;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dc-tutorial-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dc-tutorial-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dc-tutorial-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--dc-accent) 45%, transparent);
+  }
+  55% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+@keyframes dc-tutorial-highlight {
+  from {
+    background-size: 0% 72%;
+  }
+  to {
+    background-size: 100% 72%;
+  }
+}
+
+@keyframes dc-tutorial-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dc-tutorial-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes dc-tutorial-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dc-tutorial-confetti {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.6rem) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(4.6rem) rotate(var(--rot, 20deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-tutorial-anim,
+  .dc-tutorial-draw.dc-tutorial-anim,
+  .dc-tutorial-checklist li.dc-tutorial-anim .dc-tutorial-check path {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .dc-tutorial-confetti {
+    display: none !important;
+  }
+
+  .dc-tutorial-meter > span {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .dc-tutorial-split,
+  .dc-tutorial-bible-row,
+  .dc-tutorial-home-grid,
+  .dc-tutorial-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .dc-tutorial-art:not(.dc-tutorial-art-plain) .dc-tutorial-svg {
+    max-height: 7.25rem;
+    width: auto;
+    margin-inline: auto;
+  }
+
+  .dc-tutorial-desk {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .dc-tutorial-header,
+  .dc-tutorial-stage {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .dc-tutorial-footer {
+    flex-wrap: wrap;
+  }
+
+  .dc-tutorial-dots {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .dc-tutorial-nav {
+    margin-left: auto;
+  }
+}
+
+/* ── First-run intro: the dreamcatcher builds itself ───────────────── */
+.dc-intro {
+  position: fixed; inset: 0; z-index: var(--dc-z-overlay, 60);
+  display: grid; place-items: center;
+  background: var(--dc-paper, #f7f3ea); color: var(--dc-ink);
+  opacity: 1; transition: opacity 450ms ease;
+  animation: dc-intro-in 450ms ease both;
+}
+.dc-intro.is-fading { opacity: 0; }
+.dc-intro-stage { display: grid; justify-items: center; gap: 1rem; animation: dc-intro-in 450ms ease both; }
+.dc-intro-build { width: min(46vw, 220px); height: auto; overflow: visible; }
+.dc-intro-wordmark { font-size: 1.75rem; letter-spacing: .04em; opacity: 0; animation: dc-intro-in 500ms ease 2100ms both; }
+.dc-intro-hoop, .dc-intro-web, .dc-intro-string { fill: none; stroke: currentColor; stroke-linecap: round; }
+.dc-intro-hoop { stroke-width: 4; stroke-dasharray: 100; stroke-dashoffset: 100; animation: dc-intro-draw 800ms ease-out forwards; }
+.dc-intro-web { stroke-width: 1.2; opacity: .75; stroke-dasharray: 100; stroke-dashoffset: 100; animation: dc-intro-draw 500ms ease-out 700ms forwards; }
+.dc-intro-ring { animation-delay: 1250ms; }
+.dc-intro-string { stroke-width: 1.4; }
+.dc-intro-bead { fill: var(--dc-accent, #7c5cff); }
+.dc-intro-feather { fill: var(--dc-accent-soft, #c9bdfc); stroke: currentColor; stroke-width: 1; }
+.dc-intro-drop { opacity: 0; transform: translateY(-14px); animation: dc-intro-drop 520ms cubic-bezier(.2,.8,.3,1.2) forwards; }
+.dc-intro-skip { position: absolute; right: 1.25rem; bottom: 1.25rem; font-size: .85rem; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--dc-border); background: transparent; color: var(--dc-ink-muted, inherit); }
+@keyframes dc-intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes dc-intro-drop { to { opacity: 1; transform: none; } }
+@keyframes dc-intro-in { from { opacity: 0; } to { opacity: 1; } }
+.dc-intro.is-reduced *, .dc-intro .is-still * { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .dc-intro, .dc-intro * { animation: none !important; transition: opacity 200ms linear !important; stroke-dashoffset: 0 !important; transform: none !important; }
+  .dc-intro-drop, .dc-intro-wordmark { opacity: 1 !important; }
+}
+.dc-tutorial-limits { font-weight: 500; }
