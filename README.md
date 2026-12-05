@@ -1,14 +1,26 @@
 # DreamCatcher
 
-Help make your dreams a full story. Write or talk and make your dreams come alive on the page. Made in honor of my dad, who has the greatest dreams out there, but needs help to express them and bring them to life.
+**A local AI writing desk for Linux. The manuscript changes only when you apply a suggestion.**
 
-Personal **local AI writing app** — native desktop app (Tauri 2 + React) for Linux Mint. Offline-first with Ollama; optional Grok cloud + Visualize images.
+Write or dictate on your own computer. Offline-first with [Ollama](https://ollama.com); optional Grok for prose and Visualize images. You do not need an account. AI proposals land in History and are applied only when you choose.
 
-## Status
+![Projects on the DreamCatcher home screen](docs/guide/img/home.png)
 
-**v0.1** — Phases 0–12 complete. See [docs/TRACKER.md](docs/TRACKER.md).
+## What it does
+
+- **History first.** Write, Rewrite, Describe, and related tools propose text. The open chapter does not change until you Insert, Replace, or Keep.
+- **Story tools with review.** Story Bible, Analyze Story, Continuity Coach, and a world map fill only after you review the proposal. Continuity Coach is advisory and never rewrites your prose.
+- **Yours to keep.** Export a project as a plain `.zip` (API keys are never included). Import manuscripts from `.txt`, `.md`, `.docx`, `.pdf`, `.rtf`, and `.odt`.
+- **Local voice.** Optional dictation with Whisper (Vosk is available too).
+
+*Built with Grok: optional cloud prose and Visualize images, and the project is developed with Grok Bot and Grok-powered coding agents.*
+
+## Try it
+
+Download the AppImage or `.deb` from [DreamCatcher-releases](https://github.com/MontarxDev/DreamCatcher-releases). On first launch, **System check** can install optional runtime packages through a PolicyKit dialog. DreamCatcher never asks for or stores your password.
 
 ## Prerequisites
+
 
 ### Run the app (end users)
 
@@ -86,7 +98,6 @@ Also: **Node.js** 20+, **Rust** via [rustup](https://rustup.rs/). See [Tauri Lin
 ## Develop
 
 ```bash
-cd /home/davis/Documents/DreamCatcher
 npm install
 npm run tauri:dev
 ```
@@ -140,6 +151,3 @@ More Tools → **Continuity Coach**, selection menu → Continuity, or Ctrl+K. A
 | [docs/architecture/assistive_ai.md](docs/architecture/assistive_ai.md) | Assistive AI / Continuity |
 | [docs/architecture/](docs/architecture/) | Architecture |
 
-## Specs & visuals
-
-- `references/Detailed documents/` — 10 module specs
