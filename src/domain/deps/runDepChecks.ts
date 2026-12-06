@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 import type {
   DepCheck,
   DepCheckResult,
@@ -11,10 +12,6 @@ import type {
   ReviewSummary,
   SelectableAction,
 } from "@/domain/deps/types";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 /** Merge browser mic probe into Rust results (pure helper for tests). */
 export function mergeDepChecks(

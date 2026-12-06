@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 export { makeLocalFileCache, parseModelUrl } from "@/domain/stt/localFileCache";
 
 /** Row returned by the Rust `stt_whisper_status` command (local disk only). */
@@ -30,13 +31,9 @@ export class WhisperModelMissingError extends Error {
   }
 }
 
-function inTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
-
 /** Install state of every Whisper model — reads the local disk only. */
 export async function whisperStatus(): Promise<WhisperModelInfo[]> {
-  if (!inTauri()) return [];
+  if (!isTauri()) return [];
   return invoke<WhisperModelInfo[]>("stt_whisper_status");
 }
 

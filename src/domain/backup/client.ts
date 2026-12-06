@@ -1,10 +1,7 @@
 import type { Project } from "@/domain/projects/types";
+import { isTauri } from "@/lib/tauri";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { invoke } from "@tauri-apps/api/core";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 export type BackupListItem = {
   id: string;

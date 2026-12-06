@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Linux AppImage inside Ubuntu 24.04 (noble), like CI's ubuntu-latest.
+# Build the Linux AppImage inside Ubuntu 24.04 (noble), same as the CI AppImage job.
 # Building on a newer host (e.g. Debian trixie) bundles a libgcrypt that needs a
 # newer libgpg-error than Mint 22 / Ubuntu 24.04 ship -> instant
 # "symbol lookup error: gpgrt_add_post_log_func" on launch.

@@ -16,10 +16,7 @@ import type {
   TranscribeProgress,
   WhisperModelId,
 } from "@/domain/stt/types";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
+import { isTauri } from "@/lib/tauri";
 
 export type SttModelInfo = {
   id: string;

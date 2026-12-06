@@ -73,44 +73,6 @@ pub fn scan_model_dir(dir: &Path) -> Vec<LmStudioDiskModel> {
     out
 }
 
-/// Variables to change so a child process doesn't run on the AppImage's
-/// bundled GTK / GStreamer / Python bits (PYTHONHOME, GTK_PATH, GIO modules,
-/// PATH entries…). LM Studio's own tools and app must run on the host's.
-/// A saved `APPIMAGE_ORIGINAL_<NAME>` wins; list values drop bundled entries;
-/// anything else pointing into the AppImage is removed.
-pub fn appimage_free_env(vars: &[(String, String)]) -> Vec<(String, Option<String>)> {
-    let Some(appdir) = vars
-        .iter()
-        .find(|(k, _)| k == "APPDIR")
-        .map(|(_, v)| v.trim_end_matches('/').to_string())
-        .filter(|v| !v.is_empty())
-    else {
-        return Vec::new();
-    };
-    let original = |k: &str| {
-        let key = format!("APPIMAGE_ORIGINAL_{k}");
-        vars.iter().find(|(n, _)| *n == key).map(|(_, v)| v.clone())
-    };
-    vars.iter()
-        .filter(|(_, v)| v.contains(&appdir))
-        .map(|(k, v)| {
-            if let Some(orig) = original(k) {
-                return (k.clone(), Some(orig).filter(|o| !o.is_empty()));
-            }
-            if k != "APPDIR" && v.contains(':') {
-                let kept: Vec<&str> = v
-                    .split(':')
-                    .filter(|part| !part.is_empty() && !part.contains(&appdir))
-                    .collect();
-                if !kept.is_empty() {
-                    return (k.clone(), Some(kept.join(":")));
-                }
-            }
-            (k.clone(), None)
-        })
-        .collect()
-}
-
 fn find_cli(h: &HostDirs) -> Option<PathBuf> {
     lmstudio_cli(h).or_else(|| {
         let exe = if h.os == Os::Windows {
@@ -218,23 +180,6 @@ pub fn ollama_disk_models_scan(models_dir: Option<String>) -> OllamaDiskScan {
     }
 }
 
-/// Command with the host's own environment (no AppImage library/GTK/Python paths).
-fn host_env_command(program: &Path) -> std::process::Command {
-    let mut cmd = crate::host_command::host_command(program);
-    let vars: Vec<(String, String)> = std::env::vars().collect();
-    for (k, v) in appimage_free_env(&vars) {
-        match v {
-            Some(v) => {
-                cmd.env(k, v);
-            }
-            None => {
-                cmd.env_remove(k);
-            }
-        }
-    }
-    cmd
-}
-
 /// Open the LM Studio app (its window) when it's installed but closed.
 #[tauri::command]
 pub fn lmstudio_open_app() -> LmStudioStartOutcome {
@@ -250,7 +195,7 @@ pub fn lmstudio_open_app() -> LmStudioStartOutcome {
             message: "LM Studio's app wasn't found. Open it from your app menu.".into(),
         };
     };
-    match host_env_command(&app)
+    match crate::host_command::host_command(&app)
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
@@ -298,9 +243,7 @@ pub async fn lmstudio_start_server() -> LmStudioStartOutcome {
                         .into(),
             };
         };
-        // Host environment: no AppImage library / GTK / Python paths, or LM
-        // Studio's own tools (and anything they start) can fail to run.
-        let mut cmd = host_env_command(&cli);
+        let mut cmd = crate::host_command::host_command(&cli);
         let mut child = match cmd
             .args(["server", "start"])
             .stdout(std::process::Stdio::piped())
@@ -368,7 +311,7 @@ mod tests {
         }
     }
 
-    /// StormView-shaped PC (Nov 15): LM Studio "Bionic" AppImage closed, one
+    /// a test PC: LM Studio "Bionic" AppImage closed, one
     /// model in ~/.lmstudio/models, Ollama models on disk but no Ollama app.
     #[test]
     fn detects_everything_with_both_apps_closed() {
@@ -451,36 +394,6 @@ mod tests {
         );
         assert_eq!(d.disk_models[0].file, "gemma-4-12B-it-QAT-Q4_0.gguf");
         let _ = std::fs::remove_dir_all(&tmp);
-    }
-
-    #[test]
-    fn child_env_drops_appimage_bundled_paths() {
-        let v = |k: &str, val: &str| (k.to_string(), val.to_string());
-        let vars = vec![
-            v("APPDIR", "/tmp/.mount_x/"),
-            v("PYTHONHOME", "/tmp/.mount_x/usr/"),
-            v("GTK_PATH", "/tmp/.mount_x//usr/lib/gtk-3.0"),
-            v("PATH", "/tmp/.mount_x/usr/bin:/usr/local/bin:/usr/bin"),
-            v("XDG_DATA_DIRS", "/tmp/.mount_x/usr/share/:/usr/share"),
-            v("LD_LIBRARY_PATH", "/tmp/.mount_x/usr/lib/"),
-            v("GIO_MODULE_DIR", "/tmp/.mount_x/usr/lib/gio/modules"),
-            v("APPIMAGE_ORIGINAL_GIO_MODULE_DIR", "/usr/lib/gio/modules"),
-            v("HOME", "/home/u"),
-        ];
-        let out = appimage_free_env(&vars);
-        let get = |k: &str| out.iter().find(|(n, _)| n == k).map(|(_, v)| v.clone());
-        assert_eq!(get("PYTHONHOME"), Some(None));
-        assert_eq!(get("GTK_PATH"), Some(None));
-        assert_eq!(get("APPDIR"), Some(None));
-        assert_eq!(get("LD_LIBRARY_PATH"), Some(None));
-        assert_eq!(get("PATH"), Some(Some("/usr/local/bin:/usr/bin".into())));
-        assert_eq!(get("XDG_DATA_DIRS"), Some(Some("/usr/share".into())));
-        assert_eq!(
-            get("GIO_MODULE_DIR"),
-            Some(Some("/usr/lib/gio/modules".into()))
-        );
-        assert_eq!(get("HOME"), None);
-        assert!(appimage_free_env(&[v("HOME", "/home/u")]).is_empty());
     }
 
     #[test]

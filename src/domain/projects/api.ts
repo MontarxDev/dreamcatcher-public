@@ -1,10 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 import { memoryApi } from "./memoryApi";
 import type { DocumentNode, Project } from "./types";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 export const projectsApi = {
   async listProjects(): Promise<Project[]> {

@@ -8,7 +8,7 @@ import { useShellStore } from "@/stores/shellStore";
 import { toast } from "@/stores/toastStore";
 import { invoke } from "@tauri-apps/api/core";
 import { openPath } from "@tauri-apps/plugin-opener";
-import { isTauri } from "@/ai/proxyClient";
+import { isTauri } from "@/lib/tauri";
 import {
   ABOUT_CREDITS,
   ABOUT_LICENSE,

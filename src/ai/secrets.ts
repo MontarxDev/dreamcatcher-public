@@ -1,11 +1,8 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 
 /** In-memory fallback for browser/Vite (never written to SQLite or exports). */
 const memoryKeys = new Map<string, string>();
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 export async function setSecretKey(
   provider: string,

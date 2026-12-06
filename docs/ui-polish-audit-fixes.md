@@ -59,8 +59,8 @@ INVALID items (I01-I08) were left alone, as triaged.
 
 Final numbers (branch head at merge time):
 
-- `tsc --noEmit`: clean. Vitest: 352 files, 3376 tests pass (on the box and on StormView). Rust `cargo test`: 153 pass (StormView).
-- Lint (eslint jsx-a11y strict + stylelint-config-standard, run on StormView and the box): eslint 47 findings vs 51 on main,
+- `tsc --noEmit`: clean. Vitest: 352 files, 3376 tests pass (on the test machines). Rust `cargo test`: 153 pass (on the test machine).
+- Lint (eslint jsx-a11y strict + stylelint-config-standard, run on the test machines): eslint 47 findings vs 51 on main,
   none new in touched files (the intentional focusable scroll regions carry a justified disable); stylelint 62 vs 62 on main
   (all style-only rules triaged INVALID in I04).
 - Playwright axe crawl, identical scripts on main vs this branch: editor flows at 1440x900, 1280x800, 900x700, all
@@ -69,7 +69,7 @@ Final numbers (branch head at merge time):
   landmark-one-main 179, duplicate-banner 160, color-contrast 72, target-size 45, scrollable-region-focusable 29,
   h1 10, nested-interactive 8, heading-order 6, select-name 6 are all 0). Tiny targets 1414 -> 862, unnamed controls 287 -> 133.
   Both runs have the same 18 crawl-script steps that time out on a selector (script limits, not app errors).
-- Real Tauri release build on StormView with local Ollama (stock `gemma4:12b` + `nomic-embed-text`, no cloud). It ran on a
+- Real Tauri release build on a test machine with local Ollama (stock `gemma4:12b` + `nomic-embed-text`, no cloud). It ran on a
   private Xephyr display (the physical session was screen-locked, which was not touched). Exercised: home, project
   open, typing and autosave, Write + Insert, Rewrite panel, selection toolbar, Chat, Brainstorm, Analyze + review and
   apply (Story Bible filled), Continuity Coach, Promise tracker, Feedback, Draft/Canvas/World Map/Recycling Bin,

@@ -29,6 +29,7 @@
  * with `kind: "bible"` (body = the Bible JSON); see bibleStore.
  */
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 
 export const JOURNAL_DEBOUNCE_MS = 300;
 export const JOURNAL_MAX_WAIT_MS = 1000;
@@ -174,8 +175,7 @@ const tauriBackend: JournalBackend = {
 };
 
 function backend(): JournalBackend {
-  const tauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-  return tauri ? tauriBackend : localStorageBackend;
+  return isTauri() ? tauriBackend : localStorageBackend;
 }
 
 type DocJournal = {

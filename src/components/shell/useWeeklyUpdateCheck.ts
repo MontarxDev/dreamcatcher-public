@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { isTauri } from "@/ai/proxyClient";
+import { isTauri } from "@/lib/tauri";
 import { checkForUpdates } from "@/domain/updates/updateClient";
 import { shouldRunWeeklyCheck } from "@/domain/updates/weeklyCheck";
 import { afterFirstPaint } from "@/lib/afterFirstPaint";

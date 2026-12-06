@@ -2,13 +2,10 @@ import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
 import { importBackupText } from "@/domain/backup/client";
 import { RESTORE_COPY_CONFIRM } from "@/domain/backup/restoreCopyConfirm";
+import { isTauri } from "@/lib/tauri";
 import { useProjectStore } from "@/stores/projectStore";
 import { requestConfirm } from "@/stores/confirmStore";
 import { toast } from "@/stores/toastStore";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 async function openDcbackup(path: string): Promise<void> {
   const ok = await requestConfirm(RESTORE_COPY_CONFIRM);

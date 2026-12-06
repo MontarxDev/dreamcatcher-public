@@ -1,8 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
+import { isTauri } from "@/lib/tauri";
 
 /** Append lines to ~/.local/share/DreamCatcher/logs/ollama-setup.log. Returns log path. */
 export async function appendOllamaSetupLog(lines: string[]): Promise<string> {

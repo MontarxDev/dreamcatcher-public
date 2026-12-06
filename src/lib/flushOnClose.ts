@@ -23,6 +23,7 @@
  */
 import { editJournal } from "@/lib/editJournal";
 import { flushAllPendingSaves, hasPendingSaves } from "@/lib/flushPendingSaves";
+import { isTauri } from "@/lib/tauri";
 import { toast } from "@/stores/toastStore";
 
 export const CLOSE_FLUSH_TIMEOUT_MS = 2500;
@@ -69,10 +70,6 @@ async function snapshotAndMarkClean(): Promise<void> {
   } catch (err) {
     console.error("session mark failed", err);
   }
-}
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 }
 
 /** Flush all pending saves; resolves "timeout" if it takes longer than `ms`. */

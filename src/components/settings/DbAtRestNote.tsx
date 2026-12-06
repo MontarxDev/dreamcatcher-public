@@ -1,13 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
+import { isTauri } from "@/lib/tauri";
 import { requestConfirm } from "@/stores/confirmStore";
 import { toast } from "@/stores/toastStore";
 
 type Status = { mode: string; message: string };
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 /** Where the manuscript database sits on disk. Honest when it is not encrypted. */
 export function DbAtRestNote() {

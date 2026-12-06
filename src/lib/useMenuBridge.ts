@@ -13,6 +13,7 @@ import { navigateToHome } from "@/lib/navigationHistory";
 import { getActiveEditor } from "@/lib/editorRegistry";
 import { afterFirstPaint } from "@/lib/afterFirstPaint";
 import { restoreLastSession, trackLastSession } from "@/lib/lastSession";
+import { isTauri } from "@/lib/tauri";
 import { useBibleStore } from "@/stores/bibleStore";
 import { useFindReplaceStore } from "@/stores/findReplaceStore";
 import { useCloudKeyStatusStore } from "@/stores/cloudKeyStatusStore";
@@ -51,10 +52,6 @@ export function openFindReplace(focus: "find" | "replace"): boolean {
   const seed = picked && picked.length <= 100 && !/[\r\n]/.test(picked) ? picked : undefined;
   fr.openModal(seed, focus);
   return true;
-}
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 }
 
 /** Bridges native menu events + keyboard shortcuts into stores. */

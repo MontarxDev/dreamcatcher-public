@@ -23,12 +23,9 @@ import { useStoryToolsStore } from "@/stores/storyToolsStore";
 import { useProjectStore } from "@/stores/projectStore";
 import { useSeriesStore } from "@/stores/seriesStore";
 import { openEditorWithHistory } from "@/lib/navigationHistory";
+import { isTauri } from "@/lib/tauri";
 import { toast } from "@/stores/toastStore";
 import { useWorldMapStore } from "@/stores/worldMapStore";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 function downloadBytes(filename: string, bytes: Uint8Array): void {
   const blob = new Blob([bytes], { type: "application/zip" });

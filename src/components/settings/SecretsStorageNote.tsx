@@ -1,12 +1,9 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { isTauri } from "@/lib/tauri";
 
 type Status = { mode: string; message: string };
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 /**
  * Tells the writer where API keys live. When the system keyring is down, keys

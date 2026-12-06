@@ -6,11 +6,8 @@ import {
   type ManuscriptExportFormat,
 } from "@/domain/export/manuscriptFormats";
 import type { DocumentNode } from "@/domain/projects/types";
+import { isTauri } from "@/lib/tauri";
 import { useProjectStore } from "@/stores/projectStore";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 function downloadBytes(filename: string, bytes: Uint8Array, mime: string): void {
   const blob = new Blob([bytes], { type: mime });

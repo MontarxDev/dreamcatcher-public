@@ -103,13 +103,17 @@ describe("AI menu", () => {
   });
 
   // Inside the AppImage, a child process inherits the bundled library path
-  // and can die at start (seen in the Xvfb smoke test). LM Studio's CLI must
-  // be started with the host's own libraries.
+  // and can die at start (seen in the Xvfb smoke test, PRs #151 and #152).
+  // LM Studio's CLI must go through host_command, which restores linker vars
+  // and drops every APPDIR-rooted path.
   it("Start LM Studio server runs lms with the host library path", () => {
     const rs = readFileSync(resolve(__dirname, "../../src-tauri/src/commands/lmstudio.rs"), "utf8");
-    expect(rs).toContain("host_env_command(&cli)");
-    expect(rs).toMatch(/fn host_env_command[\s\S]*host_command::host_command\(program\)[\s\S]*appimage_free_env/);
+    const host = readFileSync(resolve(__dirname, "../../src-tauri/src/host_command.rs"), "utf8");
+    expect(rs).toContain("crate::host_command::host_command(&cli)");
+    expect(rs).toContain("crate::host_command::host_command(&app)");
     expect(rs).not.toMatch(/Command::new\(/);
+    expect(host).toMatch(/fn host_command[\s\S]*host_env_overrides/);
+    expect(host).toContain("PYTHONHOME");
   });
 });
 

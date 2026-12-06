@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 
 /** DreamCatcher's own Ollama copy (mirrors Rust `LocalAiStatus`). */
 export type LocalAiStatus = {
@@ -11,10 +12,6 @@ export type LocalAiStatus = {
   version: string | null;
   message: string;
 };
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 export const LOCAL_AI_NOT_AVAILABLE: LocalAiStatus = {
   installed: false,

@@ -315,7 +315,7 @@ mod tests {
     }
 
     #[test]
-    fn linux_bionic_layout_like_stormview() {
+    fn linux_bionic_layout_like_the_test_machine() {
         let home = tmp("linux");
         let lm = home.join(".lmstudio");
         touch(&lm.join(

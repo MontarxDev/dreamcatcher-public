@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 
 export type GpuVendor = "nvidia" | "amd" | "intel" | "other";
 
@@ -26,10 +27,6 @@ export type HardwareProfile = {
   arch: HardwareArch;
   notes: string[];
 };
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 /** Invoke host hardware probe. Throws outside Tauri or on IPC failure. */
 export async function probeHardware(): Promise<HardwareProfile> {

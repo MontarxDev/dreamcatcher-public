@@ -4,6 +4,7 @@ import { persist } from "zustand/middleware";
 import { chaptersForExport } from "@/domain/export/exportManuscript";
 import { buildManuscriptFile } from "@/domain/export/manuscriptFormats";
 import type { DocumentNode } from "@/domain/projects/types";
+import { isTauri } from "@/lib/tauri";
 
 /**
  * Import never touches the file you picked (tester round, item 17). After an
@@ -31,10 +32,6 @@ export const useWorkingCopySettings = create<WorkingCopySettings>()(
     { name: "dreamcatcher.working-copy" },
   ),
 );
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 export function parentFolder(path: string | null | undefined): string | null {
   if (!path) return null;

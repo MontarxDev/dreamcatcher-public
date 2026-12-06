@@ -1,6 +1,6 @@
 /** @vitest-environment happy-dom */
 /**
- * First-run bug (StormView live test, "Harvest"): fresh install = Local mode,
+ * First-run bug (a live test, "Harvest"): fresh install = Local mode,
  * a Grok key saved, no local model. Chapter split, Story Bible fill and
  * Match My Style never ran, and there was no Fill button. The cloud side is
  * stubbed here (no real key, no network).
@@ -43,7 +43,7 @@ beforeEach(() => {
   localStorage.clear();
   useSettingsStore.setState({ aiMode: "local", cloudProvider: "grok", ollamaModel: "llama3.1" });
   useCloudKeyStatusStore.setState({ byProvider: { grok: true } } as never);
-  // Ollama answers but has no model pulled (the StormView case).
+  // Ollama answers but has no model pulled (that test case).
   useOllamaStatusStore.setState({
     connected: true,
     models: [],

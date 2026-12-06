@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 import {
   emptyImageIndex,
   extFromMime,
@@ -8,10 +9,6 @@ import {
   type ProjectImage,
   type ProjectImageIndex,
 } from "@/domain/images/types";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 type MemoryEntry = {
   index: ProjectImageIndex;

@@ -1,8 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
+import { isTauri } from "@/lib/tauri";
 
 /** Append diagnostic lines to ~/.local/share/DreamCatcher/logs/deps-install.log */
 export async function depsAppendLog(lines: string[]): Promise<string | null> {

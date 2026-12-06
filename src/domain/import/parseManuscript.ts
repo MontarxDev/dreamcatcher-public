@@ -3,6 +3,7 @@ import {
   isManuscriptFormat,
   projectNameFromFilename,
 } from "@/domain/import/detectFormat";
+import { isTauri } from "@/lib/tauri";
 import { pdfPagesToText, type PdfTextItem } from "@/domain/import/pdfText";
 import { parseOdtFile } from "@/domain/import/parseOdt";
 import {
@@ -52,7 +53,7 @@ export type ParseManuscriptOptions = {
 };
 
 function defaultOcrEngine(): OcrEngine {
-  const tauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+  const tauri = isTauri();
   return {
     available: async () => {
       if (!tauri) return false;

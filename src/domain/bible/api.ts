@@ -5,10 +5,7 @@ import {
   type StoryBibleData,
   type StoryBibleRecord,
 } from "@/domain/bible/types";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
+import { isTauri } from "@/lib/tauri";
 
 const memory = new Map<string, { enabled: boolean; data: StoryBibleData; updatedAt: string }>();
 

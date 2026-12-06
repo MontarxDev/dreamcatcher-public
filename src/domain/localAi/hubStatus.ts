@@ -1,4 +1,5 @@
 import type { LocalEngine } from "@/ai/types";
+import { isTauri } from "@/lib/tauri";
 
 /** What the AI setup hub says about each local app. */
 export type EngineState = "running" | "installed" | "missing";
@@ -53,10 +54,6 @@ export function lmStudioStartSteps(cliPath: string | null): string[] {
 }
 
 export const LMSTUDIO_DOWNLOAD_URL = "https://lmstudio.ai/download";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 /** Ollama models read straight from its models folder (works with Ollama closed or not installed). */
 export type OllamaDiskScan = {

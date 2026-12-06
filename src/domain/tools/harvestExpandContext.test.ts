@@ -1,6 +1,6 @@
 /** @vitest-environment happy-dom */
 /**
- * Live-test repro ("Harvest", StormView): the writer highlighted a late
+ * Live-test repro ("Harvest"): the writer highlighted a late
  * section and pressed Expand. The Harvest King's costume — "a red speedo and
  * a cape" — is set up in paragraph 2, far outside the 250-word lookback, so
  * the model invented new clothes. Expand must now carry that detail.

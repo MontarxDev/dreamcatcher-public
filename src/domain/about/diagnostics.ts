@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { isTauri } from "@/ai/proxyClient";
+import { isTauri } from "@/lib/tauri";
 import { APP_VERSION } from "@/lib/appVersion";
 import type { OllamaDetectResult } from "@/domain/ollama/types";
 

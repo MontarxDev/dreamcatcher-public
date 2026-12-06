@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { isTauri } from "@/lib/tauri";
 import {
   SCAN_STATUSES,
   type ScanChunkRow,
@@ -155,10 +156,6 @@ export function createTauriScanState(): ScanStateAdapter {
       });
     },
   };
-}
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 }
 
 let adapter: ScanStateAdapter | null = null;

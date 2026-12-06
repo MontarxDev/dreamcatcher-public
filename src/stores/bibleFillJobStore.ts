@@ -5,7 +5,7 @@ import { importProgressFraction } from "@/domain/import/importProgress";
  * One whole-book Story Bible fill at a time per project (tester round,
  * item 2). The import's first fill, the "Fill from my story" button and the
  * cleanup follow-up all go through here, so a second full analyze can never
- * start while one is running (the StormView log showed two overlapping runs),
+ * start while one is running (the test log showed two overlapping runs),
  * and every screen can show the same live progress.
  */
 type BibleFillJob = {

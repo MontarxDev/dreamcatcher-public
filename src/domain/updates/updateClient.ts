@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { isTauri } from "@/ai/proxyClient";
+import { isTauri } from "@/lib/tauri";
 
 export type UpdateOutcome =
   | "up_to_date"

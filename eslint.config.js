@@ -30,6 +30,27 @@ export default tseslint.config(
       "no-debugger": "error",
       "no-dupe-keys": "error",
       "no-unreachable": "error",
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "FunctionDeclaration[id.name='isTauri']",
+          message: "Import isTauri from \"@/lib/tauri\" instead of redeclaring it.",
+        },
+        {
+          selector: "VariableDeclarator[id.name='isTauri']",
+          message: "Import isTauri from \"@/lib/tauri\" instead of redeclaring it.",
+        },
+        {
+          selector: "Literal[value='__TAURI_INTERNALS__']",
+          message: "Use isTauri() from \"@/lib/tauri\" instead of checking __TAURI_INTERNALS__ directly.",
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/lib/tauri.ts", "src/**/*.test.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": "off",
     },
   },
 );

@@ -10,13 +10,12 @@
  */
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import { isTauri } from "@/lib/tauri";
+
+export { isTauri };
 
 /** Event emitted by `ai_chat` while streaming. Payload carries cumulative text. */
 export const CHAT_TOKEN_EVENT = "ai://chat-token";
-
-export function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 type AiChatTokenPayload = {
   requestId: string;

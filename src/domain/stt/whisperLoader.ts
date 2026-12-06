@@ -1,11 +1,12 @@
 import { configureTransformersEnv } from "@/domain/stt/whisperEnv";
 import { makeLocalFileCache } from "@/domain/stt/localFileCache";
 import { loadWhisperModelFiles } from "@/domain/stt/whisperModelStore";
+import { isTauri } from "@/lib/tauri";
 
 type EnvLike = Parameters<typeof configureTransformersEnv>[0];
 
 export function runningInDesktopApp(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+  return isTauri();
 }
 
 /**

@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { isTauri } from "@/lib/tauri";
 import type {
   OllamaCancelOutcome,
   OllamaDetectResult,
@@ -13,10 +14,6 @@ export const OLLAMA_DOWNLOAD_URL = "https://ollama.com/download";
 /** Secondary manual path only — not the guided installer. */
 export const OLLAMA_LINUX_INSTALL_HINT =
   "curl -fsSL https://ollama.com/install.sh | sh";
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 /**
  * Open the official Ollama download page (secondary / manual fallback).

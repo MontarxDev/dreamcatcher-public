@@ -5,12 +5,9 @@ import type {
   CaptureSessionInfo,
   SttInputDevice,
 } from "@/domain/stt/types";
+import { isTauri } from "@/lib/tauri";
 
 const WEB_MAX_SAMPLES = 10 * 60 * 16000; // 10 minutes browser preview cap
-
-function isTauri(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
 
 /** Decode Rust session chunk (base64 float32 LE) into a real Float32Array. */
 export function base64ToFloat32(b64: string): Float32Array {
